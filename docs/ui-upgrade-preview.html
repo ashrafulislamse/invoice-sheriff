@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Sheriff — UI Upgrade Preview (Before / After)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-950: #0c1626;
+    --navy-900: #12203a;
+    --navy-800: #1a2c4e;
+    --navy-700: #24385f;
+    --navy-100: #dbe4f0;
+    --navy-50:  #eef2f8;
+    --brass-200: #f3dfae;
+    --brass-300: #ecc878;
+    --brass-400: #e0af4d;
+    --brass-500: #c9962b;
+    --brass-600: #a3761d;
+    --brass-700: #8a6414;
+    --ink-900: #0f1b2d;
+    --ink-700: #33415c;
+    --ink-500: #5c6b84;
+    --ink-400: #8b97ab;
+    --line: #e5e9f0;
+    --line-soft: #eef1f6;
+    --surface: #ffffff;
+    --surface-2: #f7f8fa;
+    --surface-3: #eef2f8;
+    --green-600: #16803c;  --green-500: #22a050;  --green-100: #e2f5e9;  --green-bg: #f0faf4;
+    --amber-700: #8a5a00;  --amber-500: #d97706;  --amber-100: #fdf0dc;  --amber-bg: #fdf7ec;
+    --red-700:   #b42318;  --red-500:   #e04338;  --red-100:   #fdebe9;  --red-bg:   #fdf3f2;
+    --blue-600:  #2563eb;  --blue-700: #1d4ed8;  --blue-100: #dbeafe;  --blue-50: #eff6ff;
+    --gray-400: #9aa4b2;
+    --radius-s: 6px; --radius-m: 10px;
+    --shadow-card: 0 1px 2px rgb(12 22 38 / .05), 0 1px 3px rgb(12 22 38 / .06);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--surface-2);
+    color: var(--ink-900);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .display { font-family: "Space Grotesk", "Inter", sans-serif; letter-spacing: -0.01em; }
+
+  /* ───────────────────────── page chrome ───────────────────────── */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--navy-950); color: #fff;
+    padding: 14px 28px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .topbar .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--brass-400), var(--brass-600));
+    display: grid; place-items: center; font-weight: 700; color: var(--navy-950);
+    font-family: "Space Grotesk"; font-size: 16px;
+  }
+  .topbar h1 { font-size: 15px; font-weight: 600; font-family: "Space Grotesk"; letter-spacing: -0.01em; }
+  .topbar .sub { font-size: 12px; color: rgb(255 255 255 / .55); margin-top: 1px; }
+  .view-toggle {
+    margin-left: auto; display: flex; background: rgb(255 255 255 / .08);
+    border: 1px solid rgb(255 255 255 / .14); border-radius: 8px; padding: 3px; gap: 2px;
+  }
+  .view-toggle button {
+    border: 0; background: transparent; color: rgb(255 255 255 / .65);
+    font: 600 12px "Inter"; padding: 6px 14px; border-radius: 6px; cursor: pointer;
+  }
+  .view-toggle button.on { background: var(--brass-400); color: var(--navy-950); }
+  .legend { display: flex; gap: 8px; align-items: center; font-size: 11px; color: rgb(255 255 255 / .55); }
+  .legend b { font-weight: 600; }
+  .tag { display: inline-flex; align-items: center; border-radius: 5px; padding: 1.5px 6px; font: 600 10px "JetBrains Mono"; letter-spacing: .02em; }
+  .tag.r1 { background: var(--brass-100, #f6ecd4); color: var(--brass-700); background: #f6ecd4; }
+  .tag.r2 { background: #e7e4fb; color: #4c3ea8; }
+  .tag.r3 { background: #ddeef2; color: #14606e; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 28px 90px; }
+  .intro { max-width: 760px; margin: 8px 0 30px; color: var(--ink-500); font-size: 13.5px; }
+  .intro b { color: var(--ink-900); font-weight: 600; }
+
+  section.cmp { margin-bottom: 44px; }
+  .cmp-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+  .cmp-head h2 { font: 600 19px "Space Grotesk"; letter-spacing: -0.015em; }
+  .cmp-head .note { font-size: 12.5px; color: var(--ink-500); }
+  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
+  @media (max-width: 980px) { .cmp-grid { grid-template-columns: 1fr; } }
+
+  .pane { border-radius: var(--radius-m); overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-card); }
+  .pane-label {
+    display: flex; align-items: center; gap: 8px;
+    font: 600 10.5px "JetBrains Mono"; letter-spacing: .08em; text-transform: uppercase;
+    padding: 9px 14px; border-bottom: 1px solid var(--line-soft); color: var(--ink-400);
+  }
+  .pane-label .dotlbl { width: 7px; height: 7px; border-radius: 99px; }
+  .pane.before .dotlbl { background: var(--gray-400); }
+  .pane.after  .dotlbl { background: var(--brass-500); }
+  .pane-body { padding: 16px; }
+  .mode-before .pane.after, .mode-after .pane.before { display: none; }
+  .mode-before .cmp-grid, .mode-after .cmp-grid { grid-template-columns: 1fr; }
+
+  /* ───────────────────────── shared mini-ui ───────────────────────── */
+  .mini-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .mini-nav .crumb { font-size: 12px; color: var(--ink-400); }
+  .mini-nav h3 { font: 600 15px "Inter"; letter-spacing: -0.01em; }
+  .spacer { flex: 1; }
+
+  .btn { display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px "Inter"; border-radius: var(--radius-s); padding: 7px 13px; border: 1px solid transparent; cursor: pointer; }
+  .btn.old-primary { background: var(--blue-600); color: #fff; }
+  .btn.new-primary { background: var(--navy-800); color: #fff; }
+  .btn.brass { background: var(--brass-400); color: var(--navy-950); }
+  .btn.outline { background: #fff; border-color: var(--line); color: var(--ink-700); }
+  .btn.ghost-danger { background: #fff; border-color: var(--line); color: var(--red-700); }
+  .btn.success { background: var(--green-600); color: #fff; }
+  .focus-demo { outline: 2px solid var(--blue-600); outline-offset: 1px; }
+  .focus-demo.new { outline: 2px solid var(--brass-500); outline-offset: 2px; }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; font: 600 11px "Inter"; border-radius: 99px; padding: 3px 10px; }
+  .chip.blue   { background: var(--blue-100); color: var(--blue-700); }
+  .chip.green  { background: var(--green-100); color: var(--green-600); }
+  .chip.amber  { background: var(--amber-100); color: var(--amber-700); }
+  .chip.red    { background: var(--red-100); color: var(--red-700); }
+  .chip.gray   { background: var(--surface-3); color: var(--ink-700); }
+  .qstatus { display: inline-flex; align-items: center; gap: 7px; font: 500 12.5px "Inter"; color: var(--ink-700); }
+  .qstatus i { width: 7px; height: 7px; border-radius: 99px; flex: none; }
+  .qstatus.green i { background: var(--green-500); }
+  .qstatus.amber i { background: var(--amber-500); }
+  .qstatus.red i   { background: var(--red-500); }
+  .qstatus.neutral i { background: var(--ink-400); }
+  .qstatus.pulse i { animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+  table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.data th {
+    text-align: left; font: 600 11px "Inter"; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ink-400); padding: 8px 10px; border-bottom: 1px solid var(--line);
+  }
+  table.data td { padding: 9px 10px; border-bottom: 1px solid var(--line-soft); }
+  table.data tr:hover td { background: var(--surface-2); }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data .cur { color: var(--ink-400); }
+  .docid { font-family: "JetBrains Mono"; font-size: 12px; font-weight: 500; }
+  .link-old { color: var(--blue-700); font-weight: 600; font-size: 12.5px; }
+  .link-doc { color: var(--navy-800); }
+  .rowaction { opacity: 0; transition: opacity .12s; color: var(--ink-400); font-size: 14px; letter-spacing: 2px; }
+  tr:hover .rowaction { opacity: 1; }
+  .th-sort { cursor: pointer; }
+  .th-sort::after { content: "↕"; opacity: .4; margin-left: 4px; font-size: 10px; }
+
+  .note-annot { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; color: var(--ink-500); font-size: 12px; }
+  .note-annot .tag { margin-top: 1px; flex: none; }
+
+  /* dashboard hero */
+  .hero-old { background: linear-gradient(115deg, var(--navy-950), #14263f 55%, #16233d); border-radius: var(--radius-m); padding: 22px; color: #fff; position: relative; overflow: hidden; }
+  .hero-old::after { content: ""; position: absolute; inset: 0; background: radial-gradient(420px 200px at 85% 0%, rgb(37 99 235 / .35), transparent 70%); }
+  .hero-old .eyebrow { font: 600 10.5px "JetBrains Mono"; letter-spacing: .14em; color: var(--brass-300); text-transform: uppercase; }
+  .hero-old .big { font: 600 34px "Space Grotesk"; letter-spacing: -0.02em; margin: 4px 0 2px; }
+  .hero-old .sub { font-size: 12.5px; color: rgb(219 228 240 / .6); }
+  .agent-badge-old { position: absolute; right: 18px; top: 18px; z-index: 1; background: rgb(37 99 235 / .25); border: 1px solid rgb(96 165 250 / .4); border-radius: 8px; padding: 8px 12px; font-size: 11.5px; color: rgb(219 234 254 / .95); }
+
+  .queue-card { border: 1px solid var(--line); border-radius: var(--radius-m); background: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+  .queue-card .n { font: 600 26px "Space Grotesk"; letter-spacing: -0.02em; }
+  .queue-card .cta { margin-left: auto; }
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-m); padding: 12px 14px; }
+  .kpi .lbl { font-size: 11.5px; color: var(--ink-500); font-weight: 500; }
+  .kpi .val { font: 600 22px "Space Grotesk"; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin: 2px 0; }
+  .kpi .delta { font-size: 11px; font-weight: 600; }
+  .kpi .delta.up { color: var(--green-600); } .kpi .delta.down { color: var(--red-700); }
+  .spark { display: block; margin-top: 6px; }
+
+  /* verdict card */
+  .verdict { background: var(--navy-950); color: #fff; border-radius: var(--radius-m); padding: 16px; position: relative; overflow: hidden; }
+  .verdict::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--brass-400), var(--brass-200) 60%, transparent); }
+  .verdict .vh { display: flex; align-items: center; gap: 8px; font: 600 12.5px "Inter"; color: var(--brass-200); }
+  .verdict .quote { margin: 10px 0; font-size: 13px; line-height: 1.55; color: rgb(219 228 240 / .92); border-left: 2px solid rgb(224 175 77 / .5); padding-left: 10px; }
+  .conf-row { display: flex; align-items: center; gap: 10px; }
+  .conf-row .bar { flex: 1; height: 5px; border-radius: 99px; background: rgb(255 255 255 / .12); overflow: hidden; }
+  .conf-row .bar i { display: block; height: 100%; background: var(--green-500); }
+  .prov { display: flex; align-items: center; gap: 6px; font: 500 10.5px "JetBrains Mono"; color: rgb(219 228 240 / .55); margin-top: 10px; padding-top: 9px; border-top: 1px solid rgb(255 255 255 / .1); }
+  .evi { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .evi a { color: var(--brass-200); font-size: 12px; text-decoration: none; display: flex; gap: 6px; align-items: center; }
+  .evi a::before { content: "›"; color: rgb(255 255 255 / .4); }
+  .conf-tier { display: inline-flex; align-items: center; gap: 6px; font: 600 11px "Inter"; border-radius: 6px; padding: 3px 8px; background: rgb(34 160 80 / .18); color: #6ee7a0; }
+  .conf-tier small { font-weight: 500; color: rgb(219 228 240 / .55); }
+
+  /* diff */
+  .diff { border: 1px solid var(--line); border-radius: var(--radius-m); overflow: hidden; }
+  .diff-row { display: grid; grid-template-columns: 110px 1fr 1fr 90px; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line-soft); font-size: 12.5px; align-items: center; }
+  .diff-row.head { background: var(--surface-2); font: 600 10.5px "Inter"; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-400); }
+  .diff-row.flag { background: var(--amber-bg); border-left: 3px solid var(--amber-500); }
+  .diff-row.flag.high { background: var(--red-bg); border-left-color: var(--red-500); }
+  .diff-row .fname { color: var(--ink-500); font-weight: 500; }
+  .diff-row .was { color: var(--ink-400); text-decoration: line-through; font-family: "JetBrains Mono"; font-size: 12px; }
+  .diff-row .now { font-family: "JetBrains Mono"; font-size: 12px; font-weight: 600; color: var(--ink-900); }
+  .diff-row .pct { text-align: right; font: 600 11px "JetBrains Mono"; }
+  .diff-row.flag .pct { color: var(--amber-700); } .diff-row.flag.high .pct { color: var(--red-700); }
+  .old-disc-table table.data td { font-size: 12px; }
+  .pdf-hl { margin-top: 8px; font-size: 12px; color: var(--navy-800); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+
+  /* timeline */
+  .tl { position: relative; padding-left: 22px; }
+  .tl::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .tl-item { position: relative; padding: 6px 0 14px; }
+  .tl-item::before { content: ""; position: absolute; left: -22px; top: 8px; width: 14px; height: 14px; border-radius: 99px; background: #fff; border: 2px solid var(--line); }
+  .tl-item.done::before { background: var(--green-500); border-color: var(--green-500); }
+  .tl-item.active::before { background: #fff; border-color: var(--brass-500); box-shadow: 0 0 0 4px rgb(201 150 43 / .18); animation: pulse 1.4s infinite; }
+  .tl-item .t { font: 600 12.5px "Inter"; }
+  .tl-item.done .t { color: var(--ink-700); }
+  .tl-item.active .t { color: var(--ink-900); }
+  .tl-item.pending .t { color: var(--ink-400); }
+  .tl-item .d { font-size: 11.5px; color: var(--ink-500); margin-top: 1px; }
+  .tl-item .ts { font: 500 10.5px "JetBrains Mono"; color: var(--ink-400); margin-left: 8px; }
+
+  /* empty + skeleton */
+  .empty-old { border: 1.5px dashed var(--line); border-radius: var(--radius-m); padding: 26px; text-align: center; color: var(--ink-400); }
+  .empty-old .art { font-size: 26px; margin-bottom: 6px; }
+  .empty-new { border: 1px solid var(--line); border-radius: var(--radius-m); padding: 20px; display: flex; align-items: center; gap: 12px; background: #fff; }
+  .empty-new p { font-size: 13px; color: var(--ink-700); }
+  .skel-row { display: flex; gap: 10px; align-items: center; padding: 9px 0; }
+  .skel { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--surface-3) 25%, #e3e8f0 50%, var(--surface-3) 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .skel, .qstatus.pulse i, .tl-item.active::before { animation: none; } }
+
+  .divider-note { border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 10px; }
+</style>
+</head>
+<body class="mode-split">
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">S</div>
+    <div>
+      <h1>Invoice Sheriff — UI Upgrade Preview</h1>
+      <div class="sub">Current vs proposed · R1/R2/R3 map to docs/UI-UX-UPGRADE-PLAN.md</div>
+    </div>
+  </div>
+  <div class="view-toggle" role="tablist">
+    <button data-mode="mode-before" onclick="setMode('mode-before', this)">Before</button>
+    <button data-mode="mode-split" class="on" onclick="setMode('mode-split', this)">Split</button>
+    <button data-mode="mode-after" onclick="setMode('mode-after', this)">After</button>
+  </div>
+  <div class="legend"><b class="tag r1">R1</b> quiet chrome&nbsp;&nbsp;<b class="tag r2">R2</b> verification experience&nbsp;&nbsp;<b class="tag r3">R3</b> controls</div>
+</div>
+
+<div class="wrap">
+  <p class="intro">Every panel below is a real, interactive mock of one surface. <b>Before</b> replicates today's live build (old-blue remnants, pill statuses, generic density). <b>After</b> is the proposed premium state using the navy + brass system, built from the four research reports. Toggle <b>Before / Split / After</b> above — scroll and hover the tables to feel the difference.</p>
+
+  <!-- 1 ─ STATUS SYSTEM -->
+  <section class="cmp" id="status">
+    <div class="cmp-head"><h2>1 · Status system</h2><span class="note">tables stop screaming in five colors</span></div>
+    <div class="cmp-grid">
+      <div class="pane before">
+        <div class="pane-label"><span class="dotlbl"></span>Current — tinted pills everywhere</div>
+        <div class="pane-body">
+          <span class="chip green">✓ Completed</span>
+          <span class="chip blue">◉ Processing</span>
+          <span class="chip amber">▲ Mismatch Detected</span>
+          <span class="chip red">● Rejected</span>
+          <span class="chip blue">⚑ Missing PO</span>
+          <div class="note-annot"><span class="tag r1">R1</span>Color carries all the meaning, every row shouts, and "info blue" competes with the brand. Pills survive only in detail headers.</div>
+        </div>
+      </div>
+      <div class="pane after">
+        <div class="pane-label"><span class="dotlbl"></span>Proposed — quiet dot + label, motion for live state</div>
+        <div class="pane-body">
+          <span class="qstatus green"><i></i>Completed</span>
+          <span class="qstatus neutral pulse"><i></i>Processing</span>
+          <span class="qstatus amber"><i></i>Mismatch · needs review</span>
+          <span class="qstatus red"><i></i>Rejected</span>
+          <span class="qstatus amber"><i></i>Missing PO</span>
+          <div class="note-annot"><span class="tag r1">R1</span>Dot shape + text label carry meaning (never color alone). Processing pulses; failed gets an icon. Color returns to being an event, not decoration.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 ─ INVOICE TABLE -->
+  <section class="cmp" id="table">
+    <div class="cmp-head"><h2>2 · Invoices table</h2><span class="note">density, tabular money, hover actions — hover the rows</span></div>
+    <div class="cmp-grid">
+      <div class="pane before">
+        <div class="pane-label"><span class="dotlbl"></span>Current — 16px rows, blue links, no actions</div>
+        <div class="pane-body">
+          <table class="data">
+            <thead><tr><th>Invoice</th><th>Vendor</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><a class="link-old" href="#">INV-1060</a></td><td>Nusantara Office Co</td><td class="num">RM 3,800.00</td><td><span class="chip amber">▲ Mismatch Detected</span></td><td></td></tr>
+              <tr><td><a class="link-old" href="#">INV-1062</a></td><td>Borneo Print &amp; Paper</td><td class="num">RM 7,690.00</td><td><span class="chip green">✓ Completed</span></td><td></td></tr>
+              <tr><td><a class="link-old" href="#">INV-1053</a></td><td>Summit Office Solutions</td><td class="num">—</td><td><span class="chip red">● Processing Error</span></td><td></td></tr>
+              <tr><td><a class="link-old" href="#">INV-1047</a></td><td>Global Tech Solutions</td><td class="num">RM 9,288.00</td><td><span class="chip blue">⚑ Missing PO</span></td><td></td></tr>
+            </tbody>
+          </table>
+          <div class="note-annot"><span class="tag r1">R1</span>14–16px text, permanent link-blue column, actionless rows, amounts inherit body font.</div>
+        </div>
+      </div>
+      <div class="pane after">
+        <div class="pane-label"><span class="dotlbl"></span>Proposed — 13px/40px rows, mono IDs, hover actions</div>
+        <div class="pane-body">
+          <table class="data" style="font-size:13px">
+            <thead><tr><th class="th-sort">Invoice</th><th class="th-sort">Vendor</th><th class="th-sort num">Amount</th><th>Status</th><th style="width:36px"></th></tr></thead>
+            <tbody>
+              <tr><td><a class="docid link-doc" href="#" style="text-decoration:none">INV-1060</a></td><td>Nusantara Office Co</td><td class="num"><span class="cur">RM</span> 3,800.00</td><td><span class="qstatus amber"><i></i>Mismatch</span></td><td><span class="rowaction">⋯</span></td></tr>
+              <tr><td><a class="docid link-doc" href="#" style="text-decoration:none">INV-1062</a></td><td>Borneo Print &amp; Paper</td><td class="num"><span class="cur">RM</span> 7,690.00</td><td><span class="qstatus green"><i></i>Completed</span></td><td><span class="rowaction">⋯</span></td></tr>
+              <tr><td><a class="docid link-doc" href="#" style="text-decoration:none">INV-1053</a></td><td>Summit Office Solutions</td><td class="num"><span class="cur">—</span></td><td><span class="qstatus red"><i></i>Processing error</span></td><td><span class="rowaction">⋯</span></td></tr>
+              <tr><td><a class="docid link-doc" href="#" style="text-decoration:none">INV-1047</a></td><td>Global Tech Solutions</td><td class="num"><span class="cur">RM</span> 9,288.00</td><td><span class="qstatus amber"><i></i>Missing PO</span></td><td><span class="rowaction">⋯</span></td></tr>
+            </tbody>
+          </table>
+          <div class="note-annot"><span class="tag r1">R1</span>Sticky bordered header, sortable columns, right-aligned tabular money with muted currency, <span class="mono">JetBrains&nbsp;Mono</span> IDs, kebab actions revealed on hover, CSV/sort persistence. <span class="tag r3">R3</span>&nbsp;adds bulk-select + saved views.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 ─ DASHBOARD -->
+  <section class="cmp" id="dashboard">
+    <div class="cmp-head"><h2>3 · Dashboard</h2><span class="note">finance users open the app to act — queue first, charts second</span></div>
+    <div class="cmp-grid">
+      <div class="pane before">
+        <div class="pane-label"><span class="dotlbl"></span>Current — decorative hero band</div>
+        <div class="pane-body">
+          <div class="hero-old">
+            <div class="agent-badge-old">✦ AI AGENT · GLM 5.3 Flash · verifying live</div>
+            <div class="eyebrow">INVOICE VALUE UNDER MANAGEMENT</div>
+            <div class="big">RM 176,110.00</div>
+            <div class="sub">across 28 invoices · RM 0.00 awaiting your review</div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="lbl">Processed</div><div class="val">22</div></div>
+            <div class="kpi"><div class="lbl">Needs Review</div><div class="val">3</div></div>
+            <div class="kpi"><div class="lbl">Auto-Approved</div><div class="val">21</div></div>
+          </div>
+          <div class="note-annot"><span class="tag r1">R1</span>Hero duplicates the page title, eats 25% of the viewport, and mixes blue glow into the navy brand. KPIs have no trend context.</div>
+        </div>
+      </div>
+      <div class="pane after">
+        <div class="pane-label"><span class="dotlbl"></span>Proposed — work queue + trend-aware KPIs</div>
+        <div class="pane-body">
+          <div class="queue-card">
+            <span class="qstatus amber"><i></i></span>
+            <div><div class="n">3 invoices need your review</div>
+            <div style="font-size:12px;color:var(--ink-500)">2 quantity mismatches · 1 total variance — waiting since 26 Aug</div></div>
+            <button class="btn new-primary cta">Review now →</button>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="lbl">Value under management</div><div class="val">RM 176,110</div><span class="delta up">▲ 12% vs last month</span><svg class="spark" width="100%" height="22" viewBox="0 0 120 22"><polyline fill="none" stroke="#c9962b" stroke-width="1.8" points="0,18 15,16 30,17 45,12 60,13 75,8 90,9 105,5 120,3"/></svg></div>
+            <div class="kpi"><div class="lbl">Auto-approval rate</div><div class="val">75%</div><span class="delta up">▲ 6 pts</span><svg class="spark" width="100%" height="22" viewBox="0 0 120 22"><polyline fill="none" stroke="#22a050" stroke-width="1.8" points="0,16 15,17 30,14 45,15 60,10 75,11 90,7 105,6 120,5"/></svg></div>
+            <div class="kpi"><div class="lbl">Avg. match confidence</div><div class="val">93.4%</div><span class="delta down">▼ 1.2 pts</span><svg class="spark" width="100%" height="22" viewBox="0 0 120 22"><polyline fill="none" stroke="#8b97ab" stroke-width="1.8" points="0,8 15,7 30,9 45,7 60,6 75,8 90,9 105,7 120,8"/></svg></div>
+          </div>
+          <div class="note-annot"><span class="tag r1">R1</span>Ramp's work-queue pattern: the thing you must act on is the first pixel. KPIs answer "is this good?" with period comparison + sparkline; agent status becomes a quiet live chip in the header. <span class="tag r3">R3</span>&nbsp;queue rows are keyboard-navigable (j/k, ⏎).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 ─ AI VERDICT -->
+  <section class="cmp" id="verdict">
+    <div class="cmp-head"><h2>4 · AI verdict card</h2><span class="note">calibrated trust — provenance, tiers, evidence</span></div>
+    <div class="cmp-grid">
+      <div class="pane before">
+        <div class="pane-label"><span class="dotlbl"></span>Current — quote + raw percentage</div>
+        <div class="pane-body">
+          <div class="verdict">
+            <div class="vh">✦ Agent Verdict</div>
+            <p class="quote">"Routed for human approval: 2 discrepancies detected (invoiced quantity for 'Monitor Dell UltraSharp 27' differs from PO-5003) with 87.3% match confidence."</p>
+            <div class="conf-row"><span style="font:600 20px 'Space Grotesk'">87.3%</span><div class="bar"><i style="width:87.3%"></i></div><span style="font-size:11px;color:#6ee7a0">High Confidence</span></div>
+          </div>
+          <div class="note-annot"><span class="tag r2">R2</span>A raw number on a card: no provenance, no way to check the claim, confidence tone hardcoded (dark-on-dark contrast bug).</div>
+        </div>
+      </div>
+      <div class="pane after">
+        <div class="pane-label"><span class="dotlbl"></span>Proposed — provenance strip + evidence deep links</div>
+        <div class="pane-body">
+          <div class="verdict">
+            <div class="vh">✦ AI verdict <span style="color:rgb(255 255 255/.4);font-weight:500">· needs your confirmation</span></div>
+            <p class="quote">Quantity invoiced (4) differs from PO-5003 (6). Total is RM 1,900 under the order — likely partial delivery. Routing for approval.</p>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+              <span class="conf-tier">High confidence <small>· 87.3 on hover</small></span>
+              <span class="conf-tier" style="background:rgb(217 119 6/.16);color:#f5b04d">2 flags</span>
+            </div>
+            <div class="evi">
+              <a href="#">Line 1 — quantity: sees "Monitor Dell UltraSharp 27 × 4" in PDF · PO says 6</a>
+              <a href="#">Total: RM 3,800.00 vs PO RM 5,700.00 (−33.3%)</a>
+            </div>
+            <div class="prov">GLM 5.3 Flash · Fireworks · today 12:20 · deterministic engine bound the outcome</div>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button class="btn success" style="flex:1">✓ Confirm approval</button>
+              <button class="btn outline" style="border-color:rgb(255 255 255/.25);background:transparent;color:#dbe4f0">Override…</button>
+            </div>
+          </div>
+          <div class="note-annot"><span class="tag r2">R2</span>Every claim links to its source (NN/g: citations next to the claim). 3-tier confidence survives model drift; raw score on hover. Override is first-class and audit-logged.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ─ DISCREPANCY DIFF -->
+  <section class="cmp" id="diff">
+    <div class="cmp-head"><h2>5 · Discrepancy view</h2><span class="note">the core verification moment becomes a diff, not a table of text</span></div>
+    <div class="cmp-grid">
+      <div class="pane before">
+        <div class="pane-label"><span class="dotlbl"></span>Current — prose rows in a generic table</div>
+        <div class="pane-body old-disc-table">
+          <table class="data">
+            <thead><tr><th>Discrepancy</th><th>Expected</th><th>Actual</th><th>Difference</th><th>Severity</th></tr></thead>
+            <tbody>
+              <tr><td style="max-width:180px">Invoiced quantity for "Monitor Dell UltraSharp 27" differs from the purchase order.</td><td>6 units</td><td>4 units</td><td>2 units</td><td><span class="chip amber">Medium</span></td></tr>
+              <tr><td style="max-width:180px">Invoice total differs from the purchase order total.</td><td>MYR 5,700.00</td><td>MYR 3,800.00</td><td>MYR −1,900.00</td><td><span class="chip red">High</span></td></tr>
+            </tbody>
+          </table>
+          <div class="note-annot"><span class="tag r2">R2</span>Long prose, no visual pairing of expected vs actual, deltas without percent, no link back to the document.</div>
+        </div>
+      </div>
+      <div class="pane after">
+        <div class="pane-label"><span class="dotlbl"></span>Proposed — field-level diff, struck expected → mono actual</div>
+        <div class="pane-body">
+          <div class="diff">
+            <div class="diff-row head"><span>Field</span><span>Purchase order</span><span>Invoice</span><span class="pct" style="text-align:right">Δ</span></div>
+            <div class="diff-row"><span class="fname">Qty · line 1</span><span class="was">6 units</span><span class="now">4 units</span><span class="pct">−33%</span></div>
+            <div class="diff-row flag"><span class="fname">Unit price · line 1</span><span class="was">RM 950.00</span><span class="now">RM 950.00 ✓</span><span class="pct">0%</span></div>
+            <div class="diff-row flag high"><span class="fname">Total</span><span class="was">RM 5,700.00</span><span class="now">RM 3,800.00</span><span class="pct">−33.3%</span></div>
+            <div class="diff-row"><span class="fname">Vendor / PO</span><span class="now" style="font-weight:500">PO-5003 · Nusantara</span><span class="now" style="font-weight:500">matched ✓</span><span class="pct" style="color:var(--green-600)">OK</span></div>
+          </div>
+          <a class="pdf-hl" href="#">⌖ Show me in the invoice PDF — highlights line 1 region</a>
+          <div class="note-annot"><span class="tag r2">R2</span>GitHub-diff familiarity: amber/red left borders by severity, struck PO value → mono actual, absolute + percent deltas. Click a row → the PDF pane scrolls to the region (Vic.ai's verification shortcut). <span class="tag r2">R2</span>&nbsp;pairs with the R2 PDF side-by-side workspace.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 ─ AGENT TRACE -->
+  <section class="cmp" id="trace">
+    <div class="cmp-head"><h2>6 · Processing / agent trace</h2><span class="note">the magic moment gets staged, not spun</span></div>
+    <div class="cmp-grid">
+      <div class="pane before">
+        <div class="pane-label"><span class="dotlbl"></span>Current — 6-step horizontal stepper</div>
+        <div class="pane-body">
+          <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;text-align:center;font-size:10.5px;color:var(--ink-500)">
+            <div style="flex:1"><div style="width:26px;height:26px;border-radius:99px;background:var(--green-600);color:#fff;display:grid;place-items:center;margin:0 auto 4px">✓</div>Uploaded</div>
+            <div style="flex:1;color:var(--blue-600);font-weight:600"><div style="width:26px;height:26px;border-radius:99px;background:var(--blue-600);color:#fff;display:grid;place-items:center;margin:0 auto 4px">4</div>Matching</div>
+            <div style="flex:1"><div style="width:26px;height:26px;border-radius:99px;border:2px solid var(--line);margin:0 auto 4px"></div>Checking</div>
+            <div style="flex:1"><div style="width:26px;height:26px;border-radius:99px;border:2px solid var(--line);margin:0 auto 4px"></div>Routing</div>
+            <div style="flex:1"><div style="width:26px;height:26px;border-radius:99px;border:2px solid var(--line);margin:0 auto 4px"></div>Done</div>
+          </div>
+          <div class="note-annot"><span class="tag r2">R2</span>Steps have no timestamps, no live detail, no sense of the agent actually working; polling gaps read as freezes.</div>
+        </div>
+      </div>
+      <div class="pane after">
+        <div class="pane-label"><span class="dotlbl"></span>Proposed — live timeline with streaming detail</div>
+        <div class="pane-body">
+          <div class="tl">
+            <div class="tl-item done"><div class="t">Invoice received <span class="ts">12:12:56</span></div><div class="d">invoice_INV1026.pdf · 1.3 KB → R2</div></div>
+            <div class="tl-item done"><div class="t">Extracted with AI <span class="ts">12:13:09</span></div><div class="d">GLM 5.3 Flash · 1 line item · 99.0% field confidence</div></div>
+            <div class="tl-item done"><div class="t">Purchase order found <span class="ts">12:13:10</span></div><div class="d"><span class="docid">PO-5003</span> · Nusantara Office Co · 6 × Monitor U2723</div></div>
+            <div class="tl-item active"><div class="t">Matching &amp; verifying…</div><div class="d">Comparing 1 line against PO · checking price, qty, totals</div></div>
+            <div class="tl-item pending"><div class="t">Discrepancy check</div><div class="d">est. 4s</div></div>
+            <div class="tl-item pending"><div class="t">Routing decision</div><div class="d">auto-approve or assign reviewer</div></div>
+          </div>
+          <div class="note-annot"><span class="tag r2">R2</span>Completed = check + timestamp, current = pulsing brass dot + live tool detail, pending = dimmed with ETA. Streams in via <span class="mono">aria-live</span>; reduced-motion falls back to a step counter.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 ─ BUTTONS + FOCUS -->
+  <section class="cmp" id="buttons">
+    <div class="cmp-head"><h2>7 · Buttons &amp; focus</h2><span class="note">one primary color, brass focus signature</span></div>
+    <div class="cmp-grid">
+      <div class="pane before">
+        <div class="pane-label"><span class="dotlbl"></span>Current — blue primary, blue rings, two CTAs</div>
+        <div class="pane-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button class="btn old-primary focus-demo">Upload Invoice</button>
+          <button class="btn brass focus-demo">Upload Invoice</button>
+          <button class="btn outline">Request Changes</button>
+          <button class="btn ghost-danger">Reject</button>
+          <span style="font-size:12px;color:var(--ink-500)">Same action, two colors — and focus is the old brand.</span>
+        </div>
+      </div>
+      <div class="pane after">
+        <div class="pane-label"><span class="dotlbl"></span>Proposed — navy primary, brass = the one exception</div>
+        <div class="pane-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button class="btn new-primary focus-demo new">Upload Invoice</button>
+          <button class="btn brass">Upload Invoice</button>
+          <button class="btn outline focus-demo new">Request Changes</button>
+          <button class="btn ghost-danger">Reject</button>
+          <span style="font-size:12px;color:var(--ink-500)">Primary = navy-800 everywhere via <span class="mono">--color-primary</span>; brass reserved for the sidebar's single CTA; focus-visible ring 2px brass.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 ─ EMPTY / SKELETON -->
+  <section class="cmp" id="states">
+    <div class="cmp-head"><h2>8 · Loading &amp; empty states</h2><span class="note">skeletons at final dimensions; money never pretends</span></div>
+    <div class="cmp-grid">
+      <div class="pane before">
+        <div class="pane-label"><span class="dotlbl"></span>Current — flash of "No invoices" then data</div>
+        <div class="pane-body">
+          <div class="empty-old"><div class="art">🗂</div>No invoices in this view</div>
+          <div class="note-annot"><span class="tag r1">R1</span>Stores boot empty in API mode, so every page first shows an empty state — reads as "my data vanished." Skeleton component exists but is imported nowhere.</div>
+        </div>
+      </div>
+      <div class="pane after">
+        <div class="pane-label"><span class="dotlbl"></span>Proposed — skeletons at final layout, figures as —</div>
+        <div class="pane-body">
+          <div class="skel-row"><div class="skel" style="width:88px"></div><div class="skel" style="width:180px"></div><div class="skel" style="width:110px;margin-left:auto"></div><div class="skel" style="width:70px"></div></div>
+          <div class="skel-row"><div class="skel" style="width:88px"></div><div class="skel" style="width:150px"></div><div class="skel" style="width:110px;margin-left:auto"></div><div class="skel" style="width:70px"></div></div>
+          <div class="skel-row"><div class="skel" style="width:88px"></div><div class="skel" style="width:165px"></div><div class="skel" style="width:110px;margin-left:auto"></div><div class="skel" style="width:70px"></div></div>
+          <div class="divider-note empty-new">
+            <span style="font-size:18px">◌</span>
+            <p>No invoices match "PO-5003". <a href="#" style="color:var(--navy-800);font-weight:600">Clear filters</a></p>
+          </div>
+          <div class="note-annot"><span class="tag r1">R1</span>While loading: skeleton rows at true column widths, amounts render as <span class="mono">—</span> (Ramp's rule — never a fake number). Filter-empty: one caption + ghost clear link.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 ─ FUNCTIONS -->
+  <section class="cmp" id="functions">
+    <div class="cmp-head"><h2>9 · Functions being completed</h2><span class="note">from the 28-item functionality audit</span></div>
+    <div class="cmp-grid">
+      <div class="pane before">
+        <div class="pane-label"><span class="dotlbl"></span>Today — broken promises</div>
+        <div class="pane-body" style="font-size:13px;display:flex;flex-direction:column;gap:8px">
+          <div>⬇︎ <b>Download PDF</b> → toast: "inline download isn't part of this build" <span style="color:var(--ink-400)">(file is in R2!)</span></div>
+          <div>⚙︎ Integrations banner: "All connections below are simulated" <span style="color:var(--ink-400)">(backend is real — stale copy)</span></div>
+          <div>📊 Reports note: "Demo figures for the hackathon" <span style="color:var(--ink-400)">(stats are computed from real data)</span></div>
+          <div>🌓 Theme: "Dark (coming soon)" · 2FA toggle: toast only, never saved</div>
+          <div>👤 Header shows hardcoded name, not signed-in user</div>
+          <div>🔔 No error handling on any mutation — failures are silent</div>
+        </div>
+      </div>
+      <div class="pane after">
+        <div class="pane-label"><span class="dotlbl"></span>R1/R3 — every control does what it says</div>
+        <div class="pane-body" style="font-size:13px;display:flex;flex-direction:column;gap:8px">
+          <div><span class="tag r1">R1</span> <b>PDF download + preview</b>: <span class="mono">GET /api/invoices/&#123;id&#125;/pdf</span> streams R2 object; blob download works; PDF iframe beside the verdict (Stampli-style workspace)</div>
+          <div><span class="tag r1">R1</span> Stale copy deleted everywhere; banners conditional on real API mode</div>
+          <div><span class="tag r1">R1</span> Global 401 → re-login; every mutation catches <span class="mono">ApiError</span> → specific toast</div>
+          <div><span class="tag r1">R1</span> Session identity in header; <span class="mono">itemsPerPage</span> enforced; deactivated users blocked at sign-in</div>
+          <div><span class="tag r3">R3</span> 2FA flag persists to D1; dark theme either ships or is removed; duplicates blocked at upload; ⌘K palette</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  function setMode(mode, btn) {
+    document.body.className = mode;
+    document.querySelectorAll('.view-toggle button').forEach(b => b.classList.toggle('on', b === btn));
+  }
+</script>
+</body>
+</html>
