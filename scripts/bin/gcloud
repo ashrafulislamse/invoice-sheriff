@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Forwarder so deploy.sh finds gcloud despite the spaced SDK path.
+exec "$LOCALAPPDATA/Google/Cloud SDK/google-cloud-sdk/bin/gcloud.cmd" "$@"

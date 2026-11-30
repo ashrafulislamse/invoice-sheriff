@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec "$LOCALAPPDATA/Google/Cloud SDK/google-cloud-sdk/bin/gsutil.cmd" "$@"

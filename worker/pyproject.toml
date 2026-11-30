@@ -1,0 +1,17 @@
+[project]
+name = "invoice-sheriff-api"
+version = "1.0.0"
+description = "Invoice Sheriff API — FastAPI on Cloudflare Python Workers"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi",
+    "pydantic",
+    "python-multipart",
+    "pypdf",
+]
+
+[dependency-groups]
+dev = [
+    "workers-py",
+    "workers-runtime-sdk",
+]

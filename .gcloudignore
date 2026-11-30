@@ -1,0 +1,9 @@
+# Frontend source deploy: keep the upload small.
+node_modules/
+.next/
+.git/
+backend/
+docs/
+*.log
+.env*
+!.env.example

@@ -1,0 +1,16 @@
+# Invoice Sheriff API — runtime dependencies
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+python-multipart>=0.0.9
+
+# Google agent stack (hackathon mandate: ADK + Gemini + one GCP infra service)
+google-adk>=1.0
+google-genai>=1.0
+google-cloud-firestore>=2.16
+google-cloud-storage>=2.18
+
+# Utilities
+pypdf>=5.0
+python-dotenv>=1.0
+bcrypt>=4.1
