@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { notFound } from "next/navigation";
 import {
@@ -21,7 +21,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConfidenceScore } from "@/components/ui/confidence-score";
-import { useInvoices } from "@/hooks/use-store";
+import { useInvoiceById } from "@/hooks/use-store";
 import { formatDateTime } from "@/lib/format";
 import { APPROVAL_STATUS_META } from "@/lib/status";
 
@@ -39,7 +39,7 @@ const RESULT_META: Record<
     title: "Changes requested",
     description: "The reviewer has been asked for a revised copy. This invoice will stay in review until it is resubmitted.",
     icon: MessageSquareWarning,
-    panel: "border-blue-200 bg-blue-50",
+    panel: "border-gray-200 bg-gray-50",
   },
   reject: {
     title: "Invoice rejected",
@@ -53,13 +53,16 @@ export default function ApprovalPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const id = params?.id ?? "";
-  const invoices = useInvoices();
+  const { invoice, loading } = useInvoiceById(id);
   const [decided, setDecided] = useState<ApprovalAction | null>(null);
 
-  const invoice = useMemo(
-    () => invoices.find((inv) => inv.id === id || inv.invoiceNumber === id),
-    [invoices, id]
-  );
+  if (loading) {
+    return (
+      <div className="flex min-h-[40vh] items-center justify-center" role="status">
+        <p className="text-sm text-gray-500">Loading invoice…</p>
+      </div>
+    );
+  }
 
   if (!invoice) notFound();
 
@@ -104,7 +107,7 @@ export default function ApprovalPage() {
                 ? "h-8 w-8 text-success-600"
                 : resultAction === "reject"
                   ? "h-8 w-8 text-danger-600"
-                  : "h-8 w-8 text-blue-600"
+                  : "h-8 w-8 text-navy-700"
             }
           />
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -210,7 +213,7 @@ export default function ApprovalPage() {
             </CardContent>
           </Card>
 
-          <Card className={decisionDone ? undefined : "border-blue-200"}>
+          <Card className={decisionDone ? undefined : "border-gray-200"}>
             <CardHeader>
               <CardTitle>{decisionDone ? "Decision" : "Your Decision"}</CardTitle>
             </CardHeader>

@@ -92,11 +92,11 @@ export default function ApprovalsPage() {
                 {rows.map((invoice) => {
                   const approvalMeta = APPROVAL_STATUS_META[invoice.approval.status];
                   return (
-                    <Tr key={invoice.id}>
+                    <Tr key={invoice.id} className="hover:bg-gray-50">
                       <Td>
                         <Link
                           href={`/invoices/${invoice.id}`}
-                          className="font-semibold text-blue-700 hover:text-blue-800"
+                          className="doc-id font-semibold text-navy-800 hover:text-navy-900"
                         >
                           {invoice.invoiceNumber}
                         </Link>

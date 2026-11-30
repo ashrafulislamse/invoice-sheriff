@@ -36,6 +36,12 @@ export default function ProfilePage() {
     try {
       await settingsService.savePreferences(draft);
       toast({ variant: "success", title: "Preferences saved", description: "Your preferences were updated." });
+    } catch (error) {
+      toast({
+        variant: "error",
+        title: "Save failed",
+        description: error instanceof Error ? error.message : "Please try again.",
+      });
     } finally {
       setSaving(false);
     }
@@ -130,17 +136,6 @@ export default function ProfilePage() {
                   value={draft.autoLogout}
                   onChange={(e) => setDraft({ ...draft, autoLogout: e.target.value })}
                   options={["15 minutes", "30 minutes", "1 hour", "Never"].map((t) => ({ value: t, label: t }))}
-                />
-                <Select
-                  label="Theme"
-                  value={draft.theme}
-                  onChange={(e) =>
-                    setDraft({ ...draft, theme: e.target.value as "light" | "dark" })
-                  }
-                  options={[
-                    { value: "light", label: "Light" },
-                    { value: "dark", label: "Dark (coming soon)" },
-                  ]}
                 />
               </div>
               <div className="flex items-center gap-3 border-t border-gray-100 pt-4">

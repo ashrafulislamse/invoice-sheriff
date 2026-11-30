@@ -28,14 +28,13 @@ import { ErrorState } from "@/components/ui/error-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { Stepper, type StepperStep } from "@/components/ui/stepper";
 import { Timeline } from "@/components/ui/timeline";
-import { ConfidenceScore } from "@/components/ui/confidence-score";
 import { useToast } from "@/components/ui/toast";
-import { useAuditEvents, useInvoices } from "@/hooks/use-store";
+import { useAuditEvents, useInvoiceById } from "@/hooks/use-store";
 import type { Invoice } from "@/types/invoice";
-import { invoiceService } from "@/services/invoiceService";
-import { formatCurrency, formatDateTime, formatDate } from "@/lib/format";
+import { invoiceService, downloadInvoicePdf } from "@/services/invoiceService";
+import { formatCurrency, formatDateTime, formatDate, getConfidenceLabel } from "@/lib/format";
 import { getAuditStatusTone, getInvoiceStatusMeta, APPROVAL_STATUS_META } from "@/lib/status";
-import { apiEnabled } from "@/lib/api";
+import { ApiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const PRIORITY_TEXT: Record<Invoice["approval"]["priority"], string> = {
@@ -81,7 +80,7 @@ function lifecycleFor(invoice: Invoice): StepperStep[] {
 function StatusBanner({ invoice }: { invoice: Invoice }) {
   if (invoice.status === "processing") {
     return (
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 px-5 py-4" role="status">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-50 px-5 py-4" role="status">
         <p className="text-sm font-medium text-navy-900">
           AI verification is in progress for {invoice.invoiceNumber}.
         </p>
@@ -182,19 +181,22 @@ export default function InvoiceDetailPage() {
   const router = useRouter();
   const { toast } = useToast();
   const id = params?.id ?? "";
-  const invoices = useInvoices();
+  const { invoice, loading } = useInvoiceById(id);
   const auditEvents = useAuditEvents();
-
-  const invoice = useMemo(
-    () => invoices.find((inv) => inv.id === id || inv.invoiceNumber === id),
-    [invoices, id]
-  );
 
   const activity = useMemo(() => {
     return auditEvents
       .filter((event) => event.invoiceId === invoice?.id || event.invoiceId === invoice?.invoiceNumber)
       .reverse();
   }, [auditEvents, invoice]);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-[40vh] items-center justify-center" role="status">
+        <p className="text-sm text-gray-500">Loading invoice…</p>
+      </div>
+    );
+  }
 
   if (!invoice) notFound();
 
@@ -203,14 +205,27 @@ export default function InvoiceDetailPage() {
   const canApprove =
     invoice.approval.status === "pending" || invoice.approval.status === "changes_requested";
 
-  const handleDownload = () =>
-    toast({
-      variant: "info",
-      title: apiEnabled ? "Download not available" : "Demo mode",
-      description: apiEnabled
-        ? "The original PDF is safely stored in Cloud Storage, but inline download isn't part of this build."
-        : "The demo runs fully in-memory — the original PDF isn't stored, so no file is downloaded.",
-    });
+  // The shared Invoice type doesn't declare pdfUri yet — read it defensively
+  // (invoice-level, falling back to the first document) so the download button
+  // only enables when a PDF location actually exists.
+  const pdfUri =
+    (invoice as Invoice & { pdfUri?: string }).pdfUri ??
+    (invoice.documents[0] as (Invoice["documents"][number] & { pdfUri?: string }) | undefined)?.pdfUri;
+  const canDownload = typeof pdfUri === "string" && pdfUri.length > 0;
+
+  const confidence = getConfidenceLabel(invoice.confidenceScore);
+
+  const handleDownload = async () => {
+    try {
+      await downloadInvoicePdf(invoice);
+    } catch (error) {
+      toast({
+        variant: "error",
+        title: "Download failed",
+        description: error instanceof ApiError ? error.message : "Please try again.",
+      });
+    }
+  };
 
   const handleRetry = async () => {
     await invoiceService.retryProcessing(invoice.id);
@@ -243,7 +258,7 @@ export default function InvoiceDetailPage() {
           <Badge tone={meta.tone} dot>
             {meta.label}
           </Badge>
-          <Button variant="outline" size="sm" onClick={handleDownload}>
+          <Button variant="outline" size="sm" onClick={handleDownload} disabled={!canDownload}>
             <Download aria-hidden className="h-4 w-4" />
             PDF
           </Button>
@@ -374,7 +389,7 @@ export default function InvoiceDetailPage() {
                               "relative z-10 mt-0.5 h-5 w-5 shrink-0",
                               tone === "danger" && "text-danger-600",
                               tone === "warning" && "text-warning-600",
-                              tone === "info" && "text-blue-600",
+                              tone === "info" && "text-navy-600",
                               tone === "success" && "text-success-600"
                             )}
                           />
@@ -399,12 +414,7 @@ export default function InvoiceDetailPage() {
           <div className="flex flex-col gap-4">
             <InvoiceSummaryCard invoice={invoice} />
 
-            <Card className="overflow-hidden border-navy-900/50 bg-navy-950 text-white">
-              <div aria-hidden className="brass-rule absolute inset-x-0 top-0 h-px" />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-blue-600/25 blur-3xl"
-              />
+            <Card className="overflow-hidden border-navy-700/40 bg-navy-950 text-white">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-white">
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-brass-400/15 ring-1 ring-brass-400/40">
@@ -415,14 +425,44 @@ export default function InvoiceDetailPage() {
               </CardHeader>
               <CardContent className="relative flex flex-col gap-4">
                 {invoice.agentSummary ? (
-                  <blockquote className="rounded-lg border-l-2 border-brass-400 bg-white/[0.05] px-4 py-3 text-sm leading-relaxed text-blue-50">
+                  <blockquote className="rounded-lg border-l-2 border-brass-400/50 bg-white/[0.05] px-4 py-3 text-sm leading-relaxed text-white/85">
                     <span aria-hidden className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.14em] text-brass-300">
                       Written by the AI agent
                     </span>
                     {invoice.agentSummary}
                   </blockquote>
                 ) : null}
-                <ConfidenceScore score={invoice.confidenceScore} />
+                {invoice.confidenceScore !== null ? (
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span
+                        className={cn(
+                          "data-num text-2xl font-semibold tabular-nums",
+                          confidence.variant === "success" && "text-success-500",
+                          confidence.variant === "warning" && "text-warning-500",
+                          confidence.variant === "danger" && "text-danger-500",
+                          confidence.variant === "neutral" && "text-gray-400"
+                        )}
+                      >
+                        {invoice.confidenceScore.toFixed(1)}%
+                      </span>
+                      <span className="text-xs font-medium text-navy-100">{confidence.label}</span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                      <div
+                        className={cn(
+                          "h-full rounded-full",
+                          confidence.variant === "success" && "bg-success-500",
+                          confidence.variant === "warning" && "bg-warning-500",
+                          confidence.variant === "danger" && "bg-danger-500"
+                        )}
+                        style={{ width: `${Math.min(100, invoice.confidenceScore)}%` }}
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-xs text-white/55">AI verification unavailable for this invoice.</p>
+                )}
               </CardContent>
             </Card>
 
@@ -501,7 +541,7 @@ export default function InvoiceDetailPage() {
             {invoice.status === "pending_approval" ||
             invoice.status === "mismatch" ||
             invoice.status === "missing_po" ? (
-              <Card className="border-blue-200 bg-blue-50/40">
+              <Card className="border-gray-200 bg-white">
                 <CardContent className="flex flex-col gap-2 py-4">
                   <p className="text-sm font-semibold text-navy-900">Decision needed</p>
                   <p className="text-xs text-gray-600">

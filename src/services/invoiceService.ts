@@ -508,3 +508,25 @@ export const invoiceService = {
       .filter((e) => e.invoiceId === id)
       .reverse(),
 };
+
+/**
+ * Downloads the original stored PDF for one invoice (API mode). Resolves once
+ * the browser has started the download; rejects with ApiError/Error otherwise.
+ */
+export async function downloadInvoicePdf(invoice: Invoice): Promise<void> {
+  // pdfUri lives on the API record but the shared Invoice type omits it.
+  const uri = (invoice as Invoice & { pdfUri?: string }).pdfUri;
+  if (!uri) {
+    throw new Error("No original PDF was stored for this invoice.");
+  }
+  const blob = await api.getBlob(`/api/invoices/${invoice.id}/pdf`);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = invoice.documents?.[0]?.name || `${invoice.invoiceNumber}.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  // Give the click a tick to start the download before freeing the URL.
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}

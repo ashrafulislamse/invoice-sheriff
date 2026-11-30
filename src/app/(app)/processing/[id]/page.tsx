@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { notFound } from "next/navigation";
 import {
@@ -16,7 +16,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { Timeline } from "@/components/ui/timeline";
-import { useInvoices } from "@/hooks/use-store";
+import { useInvoiceById } from "@/hooks/use-store";
 import type { ProcessingPhase } from "@/types/invoice";
 import { invoiceService } from "@/services/invoiceService";
 import { formatDateTime } from "@/lib/format";
@@ -38,11 +38,7 @@ export default function ProcessingPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const id = params?.id ?? "";
-  const invoices = useInvoices();
-  const invoice = useMemo(
-    () => invoices.find((inv) => inv.id === id || inv.invoiceNumber === id),
-    [invoices, id]
-  );
+  const { invoice, loading } = useInvoiceById(id);
 
   const phase = invoice?.processingPhase;
   const terminal = phase === "done" || phase === "failed";
@@ -81,6 +77,14 @@ export default function ProcessingPage() {
     return () => window.clearTimeout(timer);
   }, [invoice, terminal, redirecting, id, router]);
 
+  if (loading) {
+    return (
+      <div className="flex min-h-[40vh] items-center justify-center" role="status">
+        <p className="text-sm text-gray-500">Loading invoice…</p>
+      </div>
+    );
+  }
+
   if (!invoice) notFound();
 
   const completed = invoice.processingSteps.filter((s) => s.status === "completed").length;
@@ -104,12 +108,7 @@ export default function ProcessingPage() {
       />
 
       <Card className="overflow-hidden border-navy-900/50 bg-navy-950 text-white">
-        <div aria-hidden className="brass-rule absolute inset-x-0 top-0 z-10 h-px" />
         <CardContent className="relative flex flex-col items-center gap-4 py-10 text-center">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-blue-600/25 blur-3xl"
-          />
           <div className="relative">
             <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-brass-400/30" />
             <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-b from-navy-700 to-navy-900 ring-1 ring-brass-400/40 shadow-lg shadow-brass-500/10">
@@ -120,7 +119,7 @@ export default function ProcessingPage() {
             <h2 className="display-font text-lg font-semibold text-white" aria-live="polite">
               The agent is verifying your invoice
             </h2>
-            <p className="text-sm text-blue-100/70" aria-live="polite">
+            <p className="text-sm text-white/70" aria-live="polite">
               {terminal && redirecting ? "Redirecting…" : statusLine}
             </p>
           </div>
@@ -128,7 +127,7 @@ export default function ProcessingPage() {
             value={terminal ? 100 : progress}
             className="w-full max-w-xs [&::-webkit-slider-thumb]:hidden"
           />
-          <p className="max-w-sm text-xs leading-relaxed text-blue-100/50">
+          <p className="max-w-sm text-xs leading-relaxed text-white/55">
             {failedStep?.detail ??
               (apiEnabled
                 ? "Reading the PDF, matching the purchase order and verifying every line item — usually under a minute."

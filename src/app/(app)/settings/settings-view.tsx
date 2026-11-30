@@ -125,6 +125,12 @@ function GeneralSection({ settings }: SectionProps) {
                 try {
                   await settingsService.saveSettings(draft);
                   toast({ variant: "success", title: "Settings saved", description: "General settings were updated." });
+                } catch (error) {
+                  toast({
+                    variant: "error",
+                    title: "Save failed",
+                    description: error instanceof Error ? error.message : "Please try again.",
+                  });
                 } finally {
                   setSaving(false);
                 }
@@ -173,7 +179,7 @@ function AISection({ settings }: SectionProps) {
               onChange={(e) =>
                 setDraft({ ...draft, ai: { ...draft.ai, confidenceThreshold: Number(e.target.value) } })
               }
-              className="w-full max-w-sm accent-blue-600"
+              className="w-full max-w-sm accent-navy-700"
             />
             <p className="text-xs text-gray-500">
               Invoices scoring below {threshold}% are routed to the approval queue instead of being
@@ -236,6 +242,12 @@ function AISection({ settings }: SectionProps) {
               try {
                 await settingsService.saveSettings(draft);
                 toast({ variant: "success", title: "AI settings saved" });
+              } catch (error) {
+                toast({
+                  variant: "error",
+                  title: "Save failed",
+                  description: error instanceof Error ? error.message : "Please try again.",
+                });
               } finally {
                 setSaving(false);
               }
@@ -309,6 +321,12 @@ function ProcessingSection({ settings }: SectionProps) {
               try {
                 await settingsService.saveSettings(draft);
                 toast({ variant: "success", title: "Processing settings saved" });
+              } catch (error) {
+                toast({
+                  variant: "error",
+                  title: "Save failed",
+                  description: error instanceof Error ? error.message : "Please try again.",
+                });
               } finally {
                 setSaving(false);
               }
@@ -381,6 +399,12 @@ function ApprovalSection({ settings }: SectionProps) {
               try {
                 await settingsService.saveSettings(draft);
                 toast({ variant: "success", title: "Approval workflow saved" });
+              } catch (error) {
+                toast({
+                  variant: "error",
+                  title: "Save failed",
+                  description: error instanceof Error ? error.message : "Please try again.",
+                });
               } finally {
                 setSaving(false);
               }
@@ -549,12 +573,12 @@ function BillingSection() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Card className="border-blue-200">
+      <Card className="border-gray-200">
         <CardContent className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
               <h3 className="text-base font-semibold text-navy-900">{usage.accountPlan}</h3>
-              <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-blue-700">
+              <span className="rounded-full bg-navy-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-navy-800">
                 Current plan
               </span>
             </div>
@@ -574,16 +598,16 @@ function BillingSection() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card className="p-5">
           <p className="text-sm font-medium text-gray-500">Invoices processed</p>
-          <p className="mt-1 text-2xl font-bold tabular-nums text-navy-900">{usage.invoicesProcessed}</p>
+          <p className="data-num mt-1 text-2xl font-bold tabular-nums text-navy-900">{usage.invoicesProcessed}</p>
         </Card>
         <Card className="p-5">
           <p className="text-sm font-medium text-gray-500">Storage used</p>
-          <p className="mt-1 text-2xl font-bold tabular-nums text-navy-900">38.4 MB</p>
+          <p className="data-num mt-1 text-2xl font-bold tabular-nums text-navy-900">38.4 MB</p>
           <p className="text-xs text-gray-400">of 5 GB included</p>
         </Card>
         <Card className="p-5">
           <p className="text-sm font-medium text-gray-500">API usage</p>
-          <p className="mt-1 text-2xl font-bold tabular-nums text-navy-900">412</p>
+          <p className="data-num mt-1 text-2xl font-bold tabular-nums text-navy-900">412</p>
           <p className="text-xs text-gray-400">of 1,000 daily calls</p>
         </Card>
       </div>
@@ -692,7 +716,7 @@ export function SettingsView({ initialSection }: { initialSection: string }) {
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium",
-                  isActive ? "bg-blue-50 text-blue-700" : "text-gray-600 hover:bg-gray-100 hover:text-navy-900"
+                  isActive ? "bg-navy-50 text-navy-800" : "text-gray-600 hover:bg-gray-100 hover:text-navy-900"
                 )}
               >
                 <Icon aria-hidden className="h-4 w-4" />

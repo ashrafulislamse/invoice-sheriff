@@ -33,9 +33,9 @@ import { cn } from "@/lib/utils";
 const TYPE_META: Record<NotificationType, { icon: typeof Bell; tone: string; label: string }> = {
   approval: { icon: CheckSquare, tone: "text-warning-600", label: "Approval" },
   verified: { icon: CheckCircle2, tone: "text-success-600", label: "Verification" },
-  uploaded: { icon: Upload, tone: "text-blue-600", label: "Invoices" },
+  uploaded: { icon: Upload, tone: "text-gray-600", label: "Invoices" },
   approved: { icon: BadgeCheck, tone: "text-success-600", label: "Approval" },
-  user: { icon: UserPlus, tone: "text-blue-600", label: "Users & Teams" },
+  user: { icon: UserPlus, tone: "text-gray-600", label: "Users & Teams" },
   audit: { icon: ScrollText, tone: "text-navy-600", label: "Audit Log" },
   security: { icon: ShieldAlert, tone: "text-danger-600", label: "Security" },
   integration: { icon: Plug, tone: "text-purple-600", label: "Integrations" },
@@ -119,7 +119,7 @@ export default function NotificationsPage() {
                       onClick={() => handleItemClick(notification.id, notification.link)}
                       className={cn(
                         "flex w-full items-start gap-3.5 px-5 py-4 text-left hover:bg-gray-50",
-                        !notification.read && "bg-blue-50/40"
+                        !notification.read && "bg-brass-50"
                       )}
                     >
                       <span
@@ -131,7 +131,7 @@ export default function NotificationsPage() {
                               ? "bg-warning-50"
                               : notification.type === "verified" || notification.type === "approved"
                                 ? "bg-success-50"
-                                : "bg-blue-50"
+                                : "bg-gray-100"
                         )}
                       >
                         <Icon aria-hidden className={cn("h-4 w-4", meta.tone)} />
@@ -144,7 +144,7 @@ export default function NotificationsPage() {
                           {!notification.read ? (
                             <span
                               aria-label="Unread"
-                              className="h-2 w-2 rounded-full bg-blue-600"
+                              className="h-2 w-2 rounded-full bg-brass-500"
                             />
                           ) : null}
                         </span>

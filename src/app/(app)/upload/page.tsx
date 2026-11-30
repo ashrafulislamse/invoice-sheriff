@@ -161,7 +161,7 @@ export default function UploadPage() {
                   <li key={step.title} className="flex gap-3">
                     <span
                       aria-hidden
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-blue-700"
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-50 text-xs font-semibold text-navy-700"
                     >
                       {index + 1}
                     </span>
@@ -191,8 +191,8 @@ export default function UploadPage() {
                   onClick={() => void processDemoFile(demo.name)}
                   className={cn(
                     "flex flex-col gap-1 rounded-lg border border-gray-200 px-4 py-3 text-left",
-                    "hover:border-blue-300 hover:bg-blue-50/50 disabled:opacity-60",
-                    file?.name === demo.name && "border-blue-400 bg-blue-50/60"
+                    "hover:border-gray-400 hover:bg-gray-50 disabled:opacity-60",
+                    file?.name === demo.name && "border-navy-800 bg-navy-50/40"
                   )}
                 >
                   <span className="flex items-center gap-2 text-sm font-semibold text-navy-900">
@@ -200,7 +200,7 @@ export default function UploadPage() {
                     {demo.name}
                     <FlaskConical aria-hidden className="ml-auto h-3.5 w-3.5 text-gray-300" />
                   </span>
-                  <span className="text-xs font-medium text-blue-700">{demo.label}</span>
+                  <span className="text-xs font-medium text-navy-700">{demo.label}</span>
                   <span className="text-xs leading-relaxed text-gray-500">{demo.description}</span>
                 </button>
               ))}

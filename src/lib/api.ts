@@ -16,6 +16,9 @@ export function setAuthToken(token: string | null): void {
   authToken = token;
 }
 
+/** Auth endpoints whose 401s are surfaced by their own screens — never auto-redirect. */
+const AUTH_PATHS = ["/api/auth/"];
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -28,7 +31,12 @@ export class ApiError extends Error {
 
 async function request<T>(
   path: string,
-  options: { method?: string; body?: BodyInit; headers?: Record<string, string> } = {}
+  options: {
+    method?: string;
+    body?: BodyInit;
+    headers?: Record<string, string>;
+    asBlob?: boolean;
+  } = {}
 ): Promise<T> {
   let response: Response;
   try {
@@ -48,6 +56,12 @@ async function request<T>(
   }
 
   if (!response.ok) {
+    if (response.status === 401 && !AUTH_PATHS.some((prefix) => path.startsWith(prefix))) {
+      // Dead session on a protected endpoint — drop the token and let the
+      // login screen take over. Auth endpoints handle their own errors.
+      setAuthToken(null);
+      window.location.assign("/login");
+    }
     let message =
       response.status === 401
         ? "Your session has expired — please sign in again."
@@ -62,6 +76,7 @@ async function request<T>(
     throw new ApiError(message, response.status);
   }
 
+  if (options.asBlob) return (await response.blob()) as T;
   if (response.status === 204) return undefined as T;
   return (await response.json()) as T;
 }
@@ -92,4 +107,9 @@ export const api = {
       body: JSON.stringify(body),
       headers: { "Content-Type": "application/json" },
     }),
+
+  delete: <T>(path: string) => request<T>(path, { method: "DELETE" }),
+
+  /** Binary GET (e.g. PDF downloads) — same auth and error handling as `get`. */
+  getBlob: (path: string) => request<Blob>(path, { asBlob: true }),
 };

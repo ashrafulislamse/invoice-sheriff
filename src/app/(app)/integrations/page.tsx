@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { useToast } from "@/components/ui/toast";
 import { useIntegrations } from "@/hooks/use-store";
+import { apiEnabled } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
 import { integrationService } from "@/services/integrationService";
 import type { AppIntegration, IntegrationStatus } from "@/types/platform";
@@ -54,7 +55,7 @@ export default function IntegrationsPage() {
         toast({
           variant: "success",
           title: "Connected",
-          description: `${integration.name} connected successfully (simulated).`,
+          description: `${integration.name} connected successfully.`,
         });
       } else if (action === "disconnect") {
         await integrationService.disconnect(integration.id);
@@ -68,9 +69,15 @@ export default function IntegrationsPage() {
         toast({
           variant: "success",
           title: "Sync complete",
-          description: `${integration.name} synced just now (simulated).`,
+          description: `${integration.name} synced just now.`,
         });
       }
+    } catch (error) {
+      toast({
+        variant: "error",
+        title: action === "connect" ? "Connection failed" : action === "disconnect" ? "Disconnect failed" : "Sync failed",
+        description: error instanceof Error ? error.message : "Please try again.",
+      });
     } finally {
       setBusy((prev) => {
         const next = { ...prev };
@@ -87,36 +94,38 @@ export default function IntegrationsPage() {
         subtitle="Connect Invoice Sheriff to your ERP, accounting and communication tools."
       />
 
-      <div
-        role="status"
-        className="flex flex-wrap items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 px-5 py-3.5"
-      >
-        <Cable aria-hidden className="h-4 w-4 text-blue-600" />
-        <p className="text-sm text-navy-900">
-          <span className="font-semibold">Demo mode.</span> All connections below are simulated —
-          no external services are contacted. Connect or disconnect to see the workflow.
-        </p>
-      </div>
+      {!apiEnabled ? (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 px-5 py-3.5"
+        >
+          <Cable aria-hidden className="h-4 w-4 text-gray-500" />
+          <p className="text-sm text-navy-900">
+            <span className="font-semibold">Demo mode.</span> All connections below are simulated —
+            no external services are contacted. Connect or disconnect to see the workflow.
+          </p>
+        </div>
+      ) : null}
 
       <section aria-label="Integration counts" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card className="p-5">
           <p className="text-sm font-medium text-gray-500">Connected</p>
           <p className="mt-1 flex items-center gap-2 text-2xl font-bold text-navy-900">
-            {counts.connected}
+            <span className="data-num">{counts.connected}</span>
             <Plug aria-hidden className="h-5 w-5 text-success-600" />
           </p>
         </Card>
         <Card className="p-5">
           <p className="text-sm font-medium text-gray-500">Disconnected</p>
           <p className="mt-1 flex items-center gap-2 text-2xl font-bold text-navy-900">
-            {counts.disconnected}
+            <span className="data-num">{counts.disconnected}</span>
             <Unplug aria-hidden className="h-5 w-5 text-gray-400" />
           </p>
         </Card>
         <Card className="p-5">
           <p className="text-sm font-medium text-gray-500">Errors</p>
           <p className="mt-1 flex items-center gap-2 text-2xl font-bold text-navy-900">
-            {counts.errors}
+            <span className="data-num">{counts.errors}</span>
             <CircleX aria-hidden className="h-5 w-5 text-danger-600" />
           </p>
         </Card>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, MessageSquareWarning, X } from "lucide-react";
 import type { Invoice } from "@/types/invoice";
 import { approvalService } from "@/services/approvalService";
+import { ApiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog, Modal } from "@/components/ui/modal";
@@ -45,6 +46,12 @@ export function ApprovalActions({ invoice, onActionComplete, className, compact 
         toast({ variant: "info", title: "Changes requested", description: `The reviewer has been notified about ${invoice.invoiceNumber}.` });
       }
       onActionComplete?.(action);
+    } catch (error) {
+      toast({
+        variant: "error",
+        title: "Action failed",
+        description: error instanceof ApiError ? error.message : "Please try again.",
+      });
     } finally {
       setBusy(null);
       setPendingAction(null);
@@ -145,7 +152,7 @@ export function ApprovalActions({ invoice, onActionComplete, className, compact 
               onChange={(event) => setComment(event.target.value)}
               rows={4}
               placeholder="e.g. Please provide an updated quotation matching the PO unit price…"
-              className="w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-navy-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              className="w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-navy-900 placeholder:text-gray-400 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-brass-500/30"
             />
           </div>
           <div className="flex justify-end gap-3">

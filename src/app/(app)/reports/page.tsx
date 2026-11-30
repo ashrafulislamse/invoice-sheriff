@@ -18,16 +18,19 @@ import { PageHeader } from "@/components/ui/page-header";
 import { useToast } from "@/components/ui/toast";
 import { useInvoices } from "@/hooks/use-store";
 import { CURRENT_USER } from "@/lib/constants";
-import { formatCurrencyCompact, formatDate } from "@/lib/format";
+import { formatCurrency, formatCurrencyCompact, formatDate } from "@/lib/format";
 import { getInvoiceStatusMeta } from "@/lib/status";
 import { auditService } from "@/services/auditService";
 import type { Invoice } from "@/types/invoice";
 
-const WEEK_LABELS = ["1–7 Aug", "8–14 Aug", "15–21 Aug", "22–28 Aug", "29 Aug+"];
+// Buckets group uploads by day-of-month (1–7, 8–14, …); the {mon} placeholder
+// is filled from the invoice data so no calendar month is hardcoded.
+const WEEK_PATTERNS = ["1–7 {mon}", "8–14 {mon}", "15–21 {mon}", "22–28 {mon}", "29+ {mon}"];
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const STATUS_BAR_TONES: Record<string, string> = {
   success: "bg-success-500",
-  warning: "bg-warning-400",
+  warning: "bg-warning-500",
   danger: "bg-danger-500",
   info: "bg-blue-500",
   purple: "bg-purple-500",
@@ -123,6 +126,36 @@ export default function ReportsPage() {
     }));
   }, [invoices]);
 
+  const { weekLabels, weekCaption } = useMemo(() => {
+    const monthCounts = new Map<string, number>();
+    for (const invoice of invoices) {
+      const date = new Date(invoice.uploadedAt);
+      if (Number.isNaN(date.getTime())) continue;
+      const key = `${date.getUTCFullYear()}-${date.getUTCMonth()}`;
+      monthCounts.set(key, (monthCounts.get(key) ?? 0) + 1);
+    }
+    let bestKey: string | null = null;
+    let bestCount = 0;
+    for (const [key, count] of monthCounts) {
+      if (count > bestCount) {
+        bestKey = key;
+        bestCount = count;
+      }
+    }
+    if (!bestKey) {
+      return {
+        weekLabels: ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5"],
+        weekCaption: "Uploads by week of the month",
+      };
+    }
+    const [year, month] = bestKey.split("-").map(Number);
+    const mon = MONTHS_SHORT[month] ?? "";
+    return {
+      weekLabels: WEEK_PATTERNS.map((pattern) => pattern.replace("{mon}", mon)),
+      weekCaption: `Uploads in ${mon} ${year}`,
+    };
+  }, [invoices]);
+
   const exportCsv = () => {
     setExporting(true);
     // Defer so the button reflects its busy state before the download fires.
@@ -187,25 +220,25 @@ export default function ReportsPage() {
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Card>
           <CardContent className="flex items-center gap-4 p-5">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50">
-              <FileText aria-hidden className="h-5 w-5 text-blue-600" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50">
+              <CircleDollarSign aria-hidden className="h-5 w-5 text-purple-600" />
             </span>
             <div className="flex flex-col">
-              <span className="text-2xl font-bold text-navy-900">{stats.total}</span>
+              <span className="data-num text-2xl font-bold text-navy-900">
+                {formatCurrency(stats.totalValue)}
+              </span>
               <span className="text-xs text-gray-500">Invoice Value Tracked</span>
             </div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="flex items-center gap-4 p-5">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50">
-              <CircleDollarSign aria-hidden className="h-5 w-5 text-purple-600" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-50">
+              <FileText aria-hidden className="h-5 w-5 text-navy-700" />
             </span>
             <div className="flex flex-col">
-              <span className="text-2xl font-bold text-navy-900">
-                {formatCurrencyCompact(stats.totalValue)}
-              </span>
-              <span className="text-xs text-gray-500">Total Value</span>
+              <span className="data-num text-2xl font-bold text-navy-900">{stats.total}</span>
+              <span className="text-xs text-gray-500">Invoices Tracked</span>
             </div>
           </CardContent>
         </Card>
@@ -215,7 +248,7 @@ export default function ReportsPage() {
               <BadgeCheck aria-hidden className="h-5 w-5 text-success-600" />
             </span>
             <div className="flex flex-col">
-              <span className="text-2xl font-bold text-navy-900">{stats.approved}</span>
+              <span className="data-num text-2xl font-bold text-navy-900">{stats.approved}</span>
               <span className="text-xs text-gray-500">Auto-Approved</span>
             </div>
           </CardContent>
@@ -226,7 +259,7 @@ export default function ReportsPage() {
               <TriangleAlert aria-hidden className="h-5 w-5 text-warning-600" />
             </span>
             <div className="flex flex-col">
-              <span className="text-2xl font-bold text-navy-900">{stats.needsReview}</span>
+              <span className="data-num text-2xl font-bold text-navy-900">{stats.needsReview}</span>
               <span className="text-xs text-gray-500">Needs Review</span>
             </div>
           </CardContent>
@@ -241,18 +274,18 @@ export default function ReportsPage() {
           <CardContent className="flex flex-col gap-4">
             <div className="flex h-48 items-end gap-3 border-b border-t border-gray-100 px-2 pt-4">
               {byWeek.map((bucket, index) => (
-                <div key={WEEK_LABELS[index]} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-                  <span className="text-xs font-semibold text-gray-600">{bucket.count}</span>
+                <div key={weekLabels[index]} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
+                  <span className="data-num text-xs font-semibold text-gray-600">{bucket.count}</span>
                   <div
-                    className="w-full max-w-14 rounded-t-md bg-blue-500"
+                    className="w-full max-w-14 rounded-t-md bg-navy-800 transition-colors hover:bg-navy-700"
                     style={{ height: `${Math.max(bucket.pct, bucket.count > 0 ? 6 : 2)}%` }}
                   />
-                  <span className="text-xs text-gray-400">{WEEK_LABELS[index]}</span>
+                  <span className="text-xs text-gray-400">{weekLabels[index]}</span>
                 </div>
               ))}
             </div>
             <p className="text-xs text-gray-400">
-              Uploads in August 2026 — live demo data, recalculated as invoices move through verification.
+              {weekCaption} — recalculated as invoices move through verification.
             </p>
           </CardContent>
         </Card>
@@ -312,11 +345,11 @@ export default function ReportsPage() {
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
             <div className="flex items-center gap-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50">
-                <Scale aria-hidden className="h-5 w-5 text-sky-600" />
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-50">
+                <Scale aria-hidden className="h-5 w-5 text-navy-700" />
               </span>
               <div className="flex flex-col">
-                <span className="text-2xl font-bold text-navy-900">
+                <span className="data-num text-2xl font-bold text-navy-900">
                   {stats.avgConfidence !== null ? `${stats.avgConfidence.toFixed(1)}%` : "—"}
                 </span>
                 <span className="text-xs text-gray-500">Average AI Confidence</span>
@@ -325,20 +358,16 @@ export default function ReportsPage() {
             <div className="flex flex-col gap-1.5 border-t border-gray-100 pt-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs text-gray-500">Value awaiting review</span>
-                <span className="text-sm font-semibold text-navy-900">
+                <span className="data-num text-sm font-semibold text-navy-900">
                   {formatCurrencyCompact(stats.reviewValue)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-xs text-gray-500">Auto-approval rate</span>
-                <span className="text-sm font-semibold text-navy-900">
+                <span className="data-num text-sm font-semibold text-navy-900">
                   {stats.total > 0 ? `${Math.round((stats.approved / stats.total) * 100)}%` : "—"}
                 </span>
               </div>
-              <p className="pt-2 text-xs text-gray-400">
-                Demo figures for the hackathon — replace the mock service layer with Cloud Run
-                APIs for production reporting.
-              </p>
             </div>
           </CardContent>
         </Card>

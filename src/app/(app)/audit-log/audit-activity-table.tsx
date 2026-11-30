@@ -72,7 +72,7 @@ function ActorCell({ event }: { event: AuditEvent }) {
       <div className="flex items-center gap-3">
         <span
           aria-hidden
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-blue-700"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-navy-200 bg-navy-50 text-navy-700"
         >
           <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
             <rect x="4" y="9" width="16" height="11" rx="2" />
@@ -103,7 +103,7 @@ function InvoiceCell({ event }: { event: AuditEvent }) {
   return (
     <Link
       href={`/invoices/${event.invoiceId}`}
-      className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
+      className="doc-id font-medium text-navy-800 hover:text-navy-600 hover:underline"
     >
       {event.invoiceId}
     </Link>
@@ -215,7 +215,7 @@ export function AuditActivityTable({ events, totalCount, resetAction }: AuditAct
                     aria-label={`View activity details: ${event.action}`}
                     title="View activity details"
                     onClick={() => setSelected(event)}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-blue-50 hover:text-blue-600"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-600"
                   >
                     <ChevronRight aria-hidden className="h-4 w-4" />
                   </button>
@@ -244,7 +244,7 @@ export function AuditActivityTable({ events, totalCount, resetAction }: AuditAct
               {event.invoiceId ? (
                 <Link
                   href={`/invoices/${event.invoiceId}`}
-                  className="text-xs font-medium text-blue-600 hover:text-blue-700 hover:underline"
+                  className="doc-id font-medium text-navy-800 hover:text-navy-600 hover:underline"
                 >
                   {event.invoiceId}
                 </Link>

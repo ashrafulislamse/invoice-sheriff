@@ -3,12 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight, FileText } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Table, TBody, Td, Th, THead, Tr } from "@/components/ui/table";
 import { TablePagination } from "@/components/ui/table-pagination";
 import { cn } from "@/lib/utils";
 import { formatCurrency, formatDate, getConfidenceLabel, timeAgo } from "@/lib/format";
-import { getInvoiceStatusMeta } from "@/lib/status";
 import type { Invoice, InvoiceStatus } from "@/types/invoice";
 
 /** Muted second line in the Invoice column — one-word state hint. */
@@ -24,6 +22,42 @@ const INVOICE_STATE_HINT: Record<InvoiceStatus, string> = {
   upload_error: "Failed",
   completed: "Verified",
 };
+
+/** Quiet status — semantic 6px dot + plain 12.5px label, no pill. */
+const STATUS_DOT: Record<InvoiceStatus, string> = {
+  processing: "bg-gray-400 animate-pulse",
+  matched: "bg-success-500",
+  mismatch: "bg-warning-500",
+  missing_po: "bg-warning-500",
+  pending_approval: "bg-warning-500",
+  approved: "bg-success-500",
+  rejected: "bg-danger-500",
+  processing_error: "bg-danger-500",
+  upload_error: "bg-danger-500",
+  completed: "bg-success-500",
+};
+
+const SHORT_STATUS: Record<InvoiceStatus, string> = {
+  processing: "Processing",
+  matched: "Verified",
+  mismatch: "Mismatch",
+  missing_po: "Missing PO",
+  pending_approval: "Pending approval",
+  approved: "Approved",
+  rejected: "Rejected",
+  processing_error: "Processing error",
+  upload_error: "Upload error",
+  completed: "Completed",
+};
+
+function StatusCell({ status }: { status: InvoiceStatus }) {
+  return (
+    <span className="flex items-center gap-2 text-[12.5px] text-gray-700">
+      <span aria-hidden className={cn("h-1.5 w-1.5 shrink-0 rounded-full", STATUS_DOT[status])} />
+      {SHORT_STATUS[status]}
+    </span>
+  );
+}
 
 function StateHint({ status }: { status: InvoiceStatus }) {
   return <span className="text-xs text-gray-400">{INVOICE_STATE_HINT[status]}</span>;
@@ -109,21 +143,20 @@ export function InvoiceTable({ rows }: InvoiceTableProps) {
           </THead>
           <TBody>
             {pageRows.map((invoice) => {
-              const meta = getInvoiceStatusMeta(invoice.status);
               return (
                 <Tr key={invoice.id} className="hover:bg-gray-50">
                   <Td className="px-5 py-4">
                     <div className="flex items-center gap-3">
                       <span
                         aria-hidden
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-100 bg-gray-50 text-blue-600"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-100 bg-gray-50 text-gray-500"
                       >
                         <FileText className="h-4 w-4" />
                       </span>
                       <span className="flex min-w-0 flex-col leading-tight">
                         <Link
                           href={`/invoices/${invoice.id}`}
-                          className="truncate font-semibold text-blue-700 hover:text-blue-800 hover:underline"
+                          className="doc-id truncate font-semibold text-navy-800 hover:text-navy-900 hover:underline"
                         >
                           {invoice.invoiceNumber}
                         </Link>
@@ -145,7 +178,7 @@ export function InvoiceTable({ rows }: InvoiceTableProps) {
                   </Td>
                   <Td className="px-5 py-4 text-right">
                     {invoice.totalAmount > 0 ? (
-                      <span className="font-semibold tabular-nums text-navy-900">
+                      <span className="data-num font-semibold text-navy-900">
                         {formatCurrency(invoice.totalAmount, invoice.currency)}
                       </span>
                     ) : (
@@ -153,9 +186,7 @@ export function InvoiceTable({ rows }: InvoiceTableProps) {
                     )}
                   </Td>
                   <Td className="px-5 py-4">
-                    <Badge tone={meta.tone} dot>
-                      {meta.label}
-                    </Badge>
+                    <StatusCell status={invoice.status} />
                   </Td>
                   <Td className="px-5 py-4">
                     <ConfidenceCell invoice={invoice} />
@@ -165,7 +196,7 @@ export function InvoiceTable({ rows }: InvoiceTableProps) {
                       href={`/invoices/${invoice.id}`}
                       aria-label={`View invoice ${invoice.invoiceNumber}`}
                       title="View invoice"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-blue-50 hover:text-blue-600"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-600"
                     >
                       <ChevronRight aria-hidden className="h-4 w-4" />
                     </Link>
@@ -180,7 +211,6 @@ export function InvoiceTable({ rows }: InvoiceTableProps) {
       {/* Mobile — compact stacked record instead of a squeezed 7-column table */}
       <div className="flex flex-col md:hidden">
         {pageRows.map((invoice) => {
-          const meta = getInvoiceStatusMeta(invoice.status);
           return (
             <div
               key={invoice.id}
@@ -189,18 +219,16 @@ export function InvoiceTable({ rows }: InvoiceTableProps) {
               <div className="flex items-center justify-between gap-3">
                 <Link
                   href={`/invoices/${invoice.id}`}
-                  className="font-semibold text-blue-700 hover:text-blue-800 hover:underline"
+                  className="doc-id font-semibold text-navy-800 hover:text-navy-900 hover:underline"
                 >
                   {invoice.invoiceNumber}
                 </Link>
-                <Badge tone={meta.tone} dot>
-                  {meta.label}
-                </Badge>
+                <StatusCell status={invoice.status} />
               </div>
               <p className="text-sm text-gray-600">{invoice.vendor}</p>
               <p className="flex items-center gap-2 text-sm">
                 {invoice.totalAmount > 0 ? (
-                  <span className="font-semibold tabular-nums text-navy-900">
+                  <span className="data-num font-semibold text-navy-900">
                     {formatCurrency(invoice.totalAmount, invoice.currency)}
                   </span>
                 ) : (
@@ -219,7 +247,7 @@ export function InvoiceTable({ rows }: InvoiceTableProps) {
                 <Link
                   href={`/invoices/${invoice.id}`}
                   aria-label={`View invoice ${invoice.invoiceNumber}`}
-                  className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-navy-800 hover:text-navy-900 hover:underline"
                 >
                   View Invoice
                   <ChevronRight aria-hidden className="h-3.5 w-3.5" />

@@ -89,11 +89,11 @@ export default function UsersTeamsPage() {
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Card>
           <CardContent className="flex items-center gap-4 p-5">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50">
-              <UsersRound aria-hidden className="h-5 w-5 text-blue-600" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-50">
+              <UsersRound aria-hidden className="h-5 w-5 text-navy-700" />
             </span>
             <div className="flex flex-col">
-              <span className="text-2xl font-bold text-navy-900">{counts.total}</span>
+              <span className="data-num text-2xl font-bold text-navy-900">{counts.total}</span>
               <span className="text-xs text-gray-500">Total Users</span>
             </div>
           </CardContent>
@@ -104,7 +104,7 @@ export default function UsersTeamsPage() {
               <UserCheck aria-hidden className="h-5 w-5 text-success-600" />
             </span>
             <div className="flex flex-col">
-              <span className="text-2xl font-bold text-navy-900">{counts.active}</span>
+              <span className="data-num text-2xl font-bold text-navy-900">{counts.active}</span>
               <span className="text-xs text-gray-500">Active Users</span>
             </div>
           </CardContent>
@@ -115,7 +115,7 @@ export default function UsersTeamsPage() {
               <UsersIcon aria-hidden className="h-5 w-5 text-purple-600" />
             </span>
             <div className="flex flex-col">
-              <span className="text-2xl font-bold text-navy-900">{counts.teams}</span>
+              <span className="data-num text-2xl font-bold text-navy-900">{counts.teams}</span>
               <span className="text-xs text-gray-500">Teams</span>
             </div>
           </CardContent>
@@ -126,7 +126,7 @@ export default function UsersTeamsPage() {
               <Mail aria-hidden className="h-5 w-5 text-warning-600" />
             </span>
             <div className="flex flex-col">
-              <span className="text-2xl font-bold text-navy-900">{counts.pendingInvites}</span>
+              <span className="data-num text-2xl font-bold text-navy-900">{counts.pendingInvites}</span>
               <span className="text-xs text-gray-500">Pending Invites</span>
             </div>
           </CardContent>
@@ -226,7 +226,7 @@ export default function UsersTeamsPage() {
                 </div>
                 <div className="flex items-center gap-4 border-t border-gray-100 pt-3 text-xs text-gray-500">
                   <span>
-                    <span className="font-semibold text-navy-900">{teamMap.get(team.name) ?? 0}</span>{" "}
+                    <span className="data-num font-semibold text-navy-900">{teamMap.get(team.name) ?? 0}</span>{" "}
                     members
                   </span>
                   <span>Created {formatDate(team.createdAt)}</span>
@@ -276,6 +276,12 @@ export default function UsersTeamsPage() {
               title: "User deactivated",
               description: `${deactivateUser.name} can no longer sign in (demo).`,
             });
+          } catch (error) {
+            toast({
+              variant: "error",
+              title: "Deactivation failed",
+              description: error instanceof Error ? error.message : "Please try again.",
+            });
           } finally {
             setBusy(null);
             setDeactivateUser(null);
@@ -310,6 +316,7 @@ function InviteUserModal({
   const [role, setRole] = useState<UserRole>("Viewer");
   const [team, setTeam] = useState(teams[0]?.name ?? "Finance Team");
   const [busy, setBusy] = useState(false);
+  const { toast } = useToast();
 
   const valid = name.trim().length > 1 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -322,6 +329,12 @@ function InviteUserModal({
       setEmail("");
       setRole("Viewer");
       onInvited(user);
+    } catch (error) {
+      toast({
+        variant: "error",
+        title: "Invite failed",
+        description: error instanceof Error ? error.message : "Please try again.",
+      });
     } finally {
       setBusy(false);
     }
@@ -383,6 +396,7 @@ function CreateTeamModal({
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [busy, setBusy] = useState(false);
+  const { toast } = useToast();
 
   const submit = async () => {
     if (name.trim().length < 2) return;
@@ -392,6 +406,12 @@ function CreateTeamModal({
       setName("");
       setDescription("");
       onCreate(team);
+    } catch (error) {
+      toast({
+        variant: "error",
+        title: "Could not create team",
+        description: error instanceof Error ? error.message : "Please try again.",
+      });
     } finally {
       setBusy(false);
     }
