@@ -24,7 +24,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 2900,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-26T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -63,7 +63,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-25T09:30:00+08:00",
@@ -119,7 +119,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 5570,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-25T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -158,7 +158,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-24T09:30:00+08:00",
@@ -238,7 +238,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 0,
       "status": "processing_error",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-24T14:12:00+08:00",
       "processingPhase": "failed",
       "processingSteps": [
@@ -313,7 +313,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 3900,
       "status": "mismatch",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-23T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -361,7 +361,7 @@ _RAW = r"""
       ],
       "approval": {
         "status": "pending",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Quantity mismatch detected",
         "requestedAt": "2026-08-23T09:14:00+08:00",
@@ -442,7 +442,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 2370,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-22T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -481,7 +481,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-21T09:30:00+08:00",
@@ -549,7 +549,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 0,
       "status": "upload_error",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-22T08:05:00+08:00",
       "processingPhase": "failed",
       "processingSteps": [],
@@ -586,7 +586,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 0,
       "status": "processing_error",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-21T10:22:00+08:00",
       "processingPhase": "failed",
       "processingSteps": [
@@ -661,7 +661,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 1500,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-21T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -700,7 +700,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-20T09:30:00+08:00",
@@ -756,7 +756,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 35000,
       "status": "mismatch",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-20T11:02:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -804,7 +804,7 @@ _RAW = r"""
       ],
       "approval": {
         "status": "pending",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Price mismatch detected",
         "requestedAt": "2026-08-20T11:03:10+08:00",
@@ -849,7 +849,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 1690,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-19T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -888,7 +888,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-18T09:30:00+08:00",
@@ -944,7 +944,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 12400,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-19T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -1039,7 +1039,7 @@ _RAW = r"""
       "taxAmount": 688,
       "totalAmount": 9288,
       "status": "missing_po",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-18T15:40:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -1087,7 +1087,7 @@ _RAW = r"""
       ],
       "approval": {
         "status": "pending",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "No Purchase Order found",
         "requestedAt": "2026-08-18T15:42:00+08:00",
@@ -1145,7 +1145,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 15500,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-18T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -1184,7 +1184,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-17T09:30:00+08:00",
@@ -1264,7 +1264,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 4570,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-17T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -1303,7 +1303,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-16T09:30:00+08:00",
@@ -1371,7 +1371,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 2480,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-15T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -1410,7 +1410,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-14T09:30:00+08:00",
@@ -1478,7 +1478,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 4940,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-14T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -1517,7 +1517,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-13T09:30:00+08:00",
@@ -1573,7 +1573,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 1310,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-12T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -1612,7 +1612,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-11T09:30:00+08:00",
@@ -1668,7 +1668,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 2000,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-11T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -1707,7 +1707,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-10T09:30:00+08:00",
@@ -1787,7 +1787,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 6010,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-10T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -1826,7 +1826,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-09T09:30:00+08:00",
@@ -1894,7 +1894,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 7600,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-08T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -1933,7 +1933,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-07T09:30:00+08:00",
@@ -2001,7 +2001,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 450,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-07T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -2040,7 +2040,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-06T09:30:00+08:00",
@@ -2096,7 +2096,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 12070,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-06T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -2135,7 +2135,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-05T09:30:00+08:00",
@@ -2215,7 +2215,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 10590,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-04T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -2254,7 +2254,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-03T09:30:00+08:00",
@@ -2334,7 +2334,7 @@ _RAW = r"""
       "taxAmount": 0,
       "totalAmount": 5070,
       "status": "completed",
-      "uploadedBy": "Jahid Hasan",
+      "uploadedBy": "Ashraful Islam",
       "uploadedAt": "2026-08-03T09:14:00+08:00",
       "processingPhase": "done",
       "processingSteps": [
@@ -2373,7 +2373,7 @@ _RAW = r"""
       "discrepancies": [],
       "approval": {
         "status": "approved",
-        "assignedTo": "Jahid Hasan",
+        "assignedTo": "Ashraful Islam",
         "assignedRole": "Finance Manager",
         "reason": "Invoice verified automatically",
         "decidedAt": "2026-08-02T09:30:00+08:00",
@@ -2950,13 +2950,91 @@ _RAW = r"""
         }
       ],
       "totalAmount": 5070
+    },
+    {
+      "poNumber": "PO-5003",
+      "vendor": "Nusantara Office Co",
+      "status": "open",
+      "issuedDate": "2026-08-21T00:00:00+08:00",
+      "lineItems": [
+        {
+          "description": "Monitor Dell UltraSharp 27",
+          "itemCode": "MN-U2723",
+          "quantity": 6,
+          "unitPrice": 950
+        }
+      ],
+      "totalAmount": 5700
+    },
+    {
+      "poNumber": "PO-5004",
+      "vendor": "Nusantara Office Co",
+      "status": "open",
+      "issuedDate": "2026-08-22T00:00:00+08:00",
+      "lineItems": [
+        {
+          "description": "Ergonomic Chair Mesh",
+          "itemCode": "CH-MESH01",
+          "quantity": 4,
+          "unitPrice": 1250
+        },
+        {
+          "description": "Standing Desk 140cm",
+          "itemCode": "DSK-ST140",
+          "quantity": 4,
+          "unitPrice": 1800
+        }
+      ],
+      "totalAmount": 12200
+    },
+    {
+      "poNumber": "PO-5005",
+      "vendor": "Borneo Print & Paper",
+      "status": "open",
+      "issuedDate": "2026-08-23T00:00:00+08:00",
+      "lineItems": [
+        {
+          "description": "A4 Premium Paper Carton",
+          "itemCode": "PP-A4C",
+          "quantity": 40,
+          "unitPrice": 88
+        },
+        {
+          "description": "Toner Black High-Yield",
+          "itemCode": "TN-BLKH",
+          "quantity": 12,
+          "unitPrice": 320
+        },
+        {
+          "description": "Stapler Heavy Duty",
+          "itemCode": "ST-HD01",
+          "quantity": 6,
+          "unitPrice": 55
+        }
+      ],
+      "totalAmount": 7690
+    },
+    {
+      "poNumber": "PO-5006",
+      "vendor": "Selat Logistics Sdn Bhd",
+      "status": "open",
+      "issuedDate": "2026-08-24T00:00:00+08:00",
+      "lineItems": [
+        {
+          "description": "Freight Charge KUL-SIN",
+          "itemCode": "FRT-KULSIN",
+          "quantity": 1,
+          "unitPrice": 4200
+        }
+      ],
+      "totalAmount": 4200
     }
   ],
   "auditEvents": [
     {
       "id": "evt-20260829-1145",
       "timestamp": "2026-08-29T11:45:12+08:00",
-      "actor": "Jahid Hasan",
+      "actor": "Ashraful Islam",
       "action": "User login",
       "module": "System",
       "description": "Successful login via email/password (demo session).",
@@ -2977,7 +3055,7 @@ _RAW = r"""
     {
       "id": "evt-20260828-1622",
       "timestamp": "2026-08-28T16:22:41+08:00",
-      "actor": "Jahid Hasan",
+      "actor": "Ashraful Islam",
       "action": "Downloaded report",
       "module": "Report",
       "invoiceId": "INV-1022",
@@ -3010,7 +3088,7 @@ _RAW = r"""
     {
       "id": "evt-20260828-1610",
       "timestamp": "2026-08-28T16:10:12+08:00",
-      "actor": "Jahid Hasan",
+      "actor": "Ashraful Islam",
       "action": "Invoice uploaded",
       "module": "Invoice",
       "invoiceId": "INV-1023",
@@ -3032,7 +3110,7 @@ _RAW = r"""
     {
       "id": "evt-20260822-0805",
       "timestamp": "2026-08-22T08:05:12+08:00",
-      "actor": "Jahid Hasan",
+      "actor": "Ashraful Islam",
       "action": "Upload failed",
       "module": "Invoice",
       "invoiceId": "INV-1025",
@@ -3076,7 +3154,7 @@ _RAW = r"""
     {
       "id": "evt-20260819-1540",
       "timestamp": "2026-08-19T15:40:00+08:00",
-      "actor": "Jahid Hasan",
+      "actor": "Ashraful Islam",
       "action": "Invoice uploaded",
       "module": "Invoice",
       "invoiceId": "INV-1047",
@@ -3208,8 +3286,8 @@ _RAW = r"""
   "users": [
     {
       "id": "usr-01",
-      "name": "Jahid Hasan",
-      "email": "jahid.hasan@invoicesheriff.io",
+      "name": "Ashraful Islam",
+      "email": "ashraful.islam@invoicesheriff.io",
       "role": "Finance Manager",
       "team": "Finance Team",
       "status": "active",
@@ -3229,7 +3307,7 @@ _RAW = r"""
       "status": "active",
       "joinedAt": "2026-01-12T09:00:00+08:00",
       "lastActive": "2026-08-28T17:32:40+08:00",
-      "reportsTo": "Jahid Hasan",
+      "reportsTo": "Ashraful Islam",
       "twoFactorEnabled": true,
       "lastLogin": "2026-08-28T17:32:40+08:00",
       "avatarInitials": "SL"
@@ -3243,7 +3321,7 @@ _RAW = r"""
       "status": "active",
       "joinedAt": "2026-08-18T09:01:22+08:00",
       "lastActive": "2026-08-27T10:12:05+08:00",
-      "reportsTo": "Jahid Hasan",
+      "reportsTo": "Ashraful Islam",
       "twoFactorEnabled": false,
       "lastLogin": "2026-08-27T10:12:05+08:00",
       "avatarInitials": "AR"
@@ -3257,7 +3335,7 @@ _RAW = r"""
       "status": "active",
       "joinedAt": "2026-02-03T09:00:00+08:00",
       "lastActive": "2026-08-27T15:48:11+08:00",
-      "reportsTo": "Jahid Hasan",
+      "reportsTo": "Ashraful Islam",
       "twoFactorEnabled": true,
       "lastLogin": "2026-08-27T15:48:11+08:00",
       "avatarInitials": "TW"

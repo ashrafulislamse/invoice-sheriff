@@ -32,17 +32,17 @@ C=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/api/invoices")
 check "$C" "401" "invoices list without token -> 401"
 
 echo "== 3. signin =="
-R=$(curl -s -X POST "$BASE/api/auth/signin" -H "Content-Type: application/json" -d '{"email":"jahid.hasan@invoicesheriff.io","password":"wrong-password"}')
+R=$(curl -s -X POST "$BASE/api/auth/signin" -H "Content-Type: application/json" -d '{"email":"ashraful.islam@invoicesheriff.io","password":"wrong-password"}')
 check "$(echo "$R" | py "import sys,json;print(json.load(sys.stdin)['ok'])")" "False" "bad password rejected"
-R=$(curl -s -X POST "$BASE/api/auth/signin" -H "Content-Type: application/json" -d '{"email":"jahid.hasan@invoicesheriff.io","password":"Sheriff2026!"}')
+R=$(curl -s -X POST "$BASE/api/auth/signin" -H "Content-Type: application/json" -d '{"email":"ashraful.islam@invoicesheriff.io","password":"Sheriff2026!"}')
 TOKEN=$(echo "$R" | py "import sys,json;print(json.load(sys.stdin).get('token',''))")
 [ -n "$TOKEN" ] && ok "signin returns bearer token" || bad "signin token missing"
 
 echo "== 4. seeded data =="
 N=$(curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/invoices" | py "import sys,json;print(len(json.load(sys.stdin)))")
-check "$N" "24" "24 invoices seeded"
+check "$N" "28" "28 invoices seeded"
 C=$(curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/bootstrap" | py "import sys,json;print(len(json.load(sys.stdin)['invoices']))")
-check "$C" "24" "bootstrap returns 24 invoices"
+check "$C" "28" "bootstrap returns 28 invoices"
 
 echo "== 5. upload journeys (real PDFs) =="
 for pair in "INV-1022:invoice_INV1022.pdf:completed" "INV-1023:invoice_INV1023.pdf:mismatch" "INV-1047:invoice_INV1047.pdf:missing_po" "INV-1053:invoice_INV1053.pdf:processing_error"; do
