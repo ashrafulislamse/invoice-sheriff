@@ -34,7 +34,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           id={inputId}
           className={cn(
             "h-10 w-full rounded-lg border bg-white px-3 text-sm text-navy-900 placeholder:text-gray-400",
-            "focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500",
+            "focus:outline-none focus:ring-2 focus:ring-brass-500/30 focus:border-navy-700",
             icon && "pl-9",
             error
               ? "border-danger-500 focus:border-danger-500 focus:ring-danger-500/20"

@@ -24,7 +24,7 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
             {item.href && !isLast ? (
               <Link
                 href={item.href}
-                className="text-gray-500 hover:text-blue-600"
+                className="text-gray-500 hover:text-navy-700"
               >
                 {item.label}
               </Link>

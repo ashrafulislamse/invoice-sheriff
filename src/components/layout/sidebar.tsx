@@ -74,7 +74,7 @@ export function Sidebar({ collapsed, mobileOpen, onMobileClose }: SidebarProps) 
   };
 
   const nav = (
-    <div className="flex h-full flex-col bg-navy-950 text-blue-100">
+    <div className="flex h-full flex-col bg-navy-950 text-white">
       <div
         className={cn(
           "flex h-16 shrink-0 items-center border-b border-white/10",
@@ -88,7 +88,7 @@ export function Sidebar({ collapsed, mobileOpen, onMobileClose }: SidebarProps) 
         {NAV_GROUPS.map((group) => (
           <div key={group.label} className="mb-5 last:mb-0">
             {!collapsed ? (
-              <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-300/50">
+              <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
                 {group.label}
               </p>
             ) : (
@@ -106,24 +106,18 @@ export function Sidebar({ collapsed, mobileOpen, onMobileClose }: SidebarProps) 
                     aria-current={active ? "page" : undefined}
                     title={collapsed ? item.label : undefined}
                     className={cn(
-                      "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                      "group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                       collapsed && "justify-center px-0",
                       active
-                        ? "bg-white/[0.08] text-white"
-                        : "text-blue-100/60 hover:bg-white/[0.05] hover:text-white"
+                        ? "bg-white/10 font-semibold text-white"
+                        : "text-white/55 hover:bg-white/[0.05] hover:text-white"
                     )}
                   >
-                    {active ? (
-                      <span
-                        aria-hidden
-                        className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-brass-400"
-                      />
-                    ) : null}
                     <Icon
                       aria-hidden="true"
                       className={cn(
                         "h-[18px] w-[18px] shrink-0 transition-colors",
-                        active ? "text-brass-300" : "text-blue-200/50 group-hover:text-blue-100"
+                        active ? "text-white" : "text-white/55 group-hover:text-white"
                       )}
                     />
                     {!collapsed ? <span className="truncate">{item.label}</span> : null}
@@ -136,7 +130,7 @@ export function Sidebar({ collapsed, mobileOpen, onMobileClose }: SidebarProps) 
 
         {!collapsed && settingsActive ? (
           <div className="mt-1 flex flex-col gap-0.5 border-l border-white/10 pb-2 pl-3">
-            <p className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-300/50">
+            <p className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
               <ChevronDown aria-hidden="true" className="h-3 w-3" />
               Settings
             </p>
@@ -151,8 +145,8 @@ export function Sidebar({ collapsed, mobileOpen, onMobileClose }: SidebarProps) 
                   className={cn(
                     "flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium",
                     active
-                      ? "bg-white/[0.08] text-brass-300"
-                      : "text-blue-100/50 hover:bg-white/[0.05] hover:text-white"
+                      ? "bg-white/10 font-semibold text-white"
+                      : "text-white/55 hover:bg-white/[0.05] hover:text-white"
                   )}
                 >
                   {sub.label}
@@ -168,7 +162,7 @@ export function Sidebar({ collapsed, mobileOpen, onMobileClose }: SidebarProps) 
           href="/upload"
           onClick={onMobileClose}
           className={cn(
-            "flex items-center justify-center gap-2 rounded-lg bg-brass-400 px-3 py-2 text-sm font-semibold text-navy-950 shadow-lg shadow-brass-500/20 transition-colors hover:bg-brass-300",
+            "flex items-center justify-center gap-2 rounded-lg bg-brass-400 px-3 py-2 text-sm font-semibold text-navy-950 shadow-md transition-colors hover:bg-brass-300",
             collapsed && "px-0"
           )}
           title={collapsed ? "Upload Invoice" : undefined}
@@ -181,7 +175,7 @@ export function Sidebar({ collapsed, mobileOpen, onMobileClose }: SidebarProps) 
           onClick={onMobileClose}
           title={collapsed ? "Need Help?" : undefined}
           className={cn(
-            "flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-blue-100/50 hover:bg-white/[0.05] hover:text-white",
+            "flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white/55 hover:bg-white/[0.05] hover:text-white",
             collapsed && "justify-center px-0"
           )}
         >

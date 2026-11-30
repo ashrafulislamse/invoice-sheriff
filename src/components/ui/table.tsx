@@ -38,7 +38,7 @@ export function Tr({
     <tr
       className={cn(
         onClick && "cursor-pointer hover:bg-gray-50",
-        selected && "bg-blue-50/50",
+        selected && "bg-navy-50",
         className
       )}
       onClick={onClick}

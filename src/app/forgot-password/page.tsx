@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
       <AuthShell>
         <div className="flex flex-col items-center gap-4 rounded-xl border border-gray-200 bg-white p-8 text-center shadow-card">
           <MailCheck aria-hidden className="h-10 w-10 text-success-600" />
-          <h1 className="text-xl font-bold tracking-tight text-navy-900">Reset link sent</h1>
+          <h1 className="display-font text-xl font-bold tracking-tight text-navy-900">Reset link sent</h1>
           <p className="text-sm text-gray-500">
             If an account exists for this email, a password reset link has been sent. Check your
             inbox and follow the instructions to choose a new password.
@@ -68,7 +68,7 @@ export default function ForgotPasswordPage() {
       </Link>
 
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-bold tracking-tight text-navy-900">Forgot your password?</h1>
+        <h1 className="display-font text-2xl font-bold tracking-tight text-navy-900">Forgot your password?</h1>
         <p className="text-sm text-gray-500">
           No worries. Enter your email and we&apos;ll send you a link to reset your password.
         </p>

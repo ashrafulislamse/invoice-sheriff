@@ -18,7 +18,7 @@ export function Logo({ collapsed = false, className }: { collapsed?: boolean; cl
           <span className="display-font truncate text-sm font-bold tracking-tight text-white">
             {APP_NAME}
           </span>
-          <span className="truncate text-[11px] font-medium text-blue-200/50">
+          <span className="truncate text-[11px] font-medium text-white/55">
             {APP_TAGLINE}
           </span>
         </span>

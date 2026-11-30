@@ -4,7 +4,7 @@ interface AvatarProps {
   initials: string;
   size?: "sm" | "md" | "lg";
   className?: string;
-  tone?: "navy" | "blue";
+  tone?: "navy";
 }
 
 const SIZES = {
@@ -13,13 +13,13 @@ const SIZES = {
   lg: "h-12 w-12 text-sm",
 };
 
-export function Avatar({ initials, size = "md", className, tone = "navy" }: AvatarProps) {
+export function Avatar({ initials, size = "md", className }: AvatarProps) {
   return (
     <span
       aria-hidden
       className={cn(
         "inline-flex shrink-0 select-none items-center justify-center rounded-full font-semibold",
-        tone === "navy" ? "bg-navy-700 text-white" : "bg-blue-100 text-blue-700",
+        "bg-navy-700 text-white",
         SIZES[size],
         className
       )}

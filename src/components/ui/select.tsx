@@ -35,7 +35,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           id={selectId}
           className={cn(
             "h-10 w-full appearance-none rounded-lg border bg-white pl-3 pr-9 text-sm text-navy-900",
-            "focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500",
+            "focus:outline-none focus:ring-2 focus:ring-brass-500/30 focus:border-navy-700",
             error
               ? "border-danger-500 focus:border-danger-500 focus:ring-danger-500/20"
               : "border-gray-300",

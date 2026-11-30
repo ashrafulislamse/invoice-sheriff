@@ -27,8 +27,8 @@ export function Toggle({ checked, onChange, label, description, disabled }: Togg
         onClick={() => onChange(!checked)}
         className={cn(
           "relative mt-0.5 inline-flex h-5 w-9 shrink-0 rounded-full border-2",
-          "focus:outline-none focus:ring-2 focus:ring-blue-500/30",
-          checked ? "border-blue-600 bg-blue-600" : "border-gray-300 bg-gray-200"
+          "focus:outline-none focus:ring-2 focus:ring-brass-500/30",
+          checked ? "border-navy-800 bg-navy-800" : "border-gray-300 bg-gray-200"
         )}
       >
         <span

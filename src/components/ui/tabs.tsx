@@ -46,7 +46,7 @@ export function Tabs({ tabs, value, onChange, className, size = "md" }: TabsProp
               <span
                 className={cn(
                   "rounded-full px-1.5 py-px text-xs font-semibold",
-                  selected ? "bg-blue-50 text-blue-700" : "bg-gray-200 text-gray-600"
+                  selected ? "bg-navy-50 text-navy-700" : "bg-gray-200 text-gray-600"
                 )}
               >
                 {tab.count}

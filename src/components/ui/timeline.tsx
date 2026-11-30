@@ -11,7 +11,7 @@ interface TimelineProps {
 
 const STATUS_ICON: Record<StepStatus, React.ReactNode> = {
   pending: <Circle aria-hidden className="h-5 w-5 text-gray-300" />,
-  active: <CircleDot aria-hidden className="h-5 w-5 animate-pulse text-blue-600" />,
+  active: <CircleDot aria-hidden className="h-5 w-5 animate-pulse text-navy-800" />,
   completed: <CheckCircle2 aria-hidden className="h-5 w-5 text-success-600" />,
   failed: <XCircle aria-hidden className="h-5 w-5 text-danger-600" />,
 };
@@ -57,7 +57,7 @@ export function Timeline({ steps, className }: TimelineProps) {
                 </p>
               ) : null}
               {step.status === "active" ? (
-                <p aria-live="polite" className="text-xs font-medium text-blue-600">
+                <p aria-live="polite" className="text-xs font-medium text-navy-800">
                   In progress…
                 </p>
               ) : null}

@@ -20,8 +20,8 @@ export function Checkbox({ label, description, className, id, ...props }: Checkb
           id={checkboxId}
           className={cn(
             "peer h-4 w-4 appearance-none rounded border border-gray-300 bg-white",
-            "checked:border-blue-600 checked:bg-blue-600",
-            "focus:outline-none focus:ring-2 focus:ring-blue-500/30",
+            "checked:border-navy-800 checked:bg-navy-800",
+            "focus:outline-none focus:ring-2 focus:ring-brass-500/30",
             "disabled:cursor-not-allowed disabled:opacity-60",
             className
           )}

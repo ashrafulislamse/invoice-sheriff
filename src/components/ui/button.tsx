@@ -23,7 +23,7 @@ interface ButtonProps extends React.ComponentPropsWithoutRef<"button"> {
 
 export const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "bg-blue-600 text-white shadow-sm hover:bg-blue-700 active:bg-blue-800 disabled:bg-blue-300",
+    "bg-navy-800 text-white shadow-sm hover:bg-navy-700 active:bg-navy-900 disabled:bg-navy-300",
   secondary:
     "bg-navy-800 text-white hover:bg-navy-900 active:bg-navy-950 disabled:bg-navy-300",
   outline:

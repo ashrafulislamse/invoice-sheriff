@@ -68,7 +68,7 @@ export function Dropzone({ onFileSelected, disabled, className, error }: Dropzon
         onDrop={handleDrop}
         className={cn(
           "flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed bg-gray-50/60 px-6 py-12 text-center",
-          dragging ? "border-blue-500 bg-blue-50/60" : "border-gray-300",
+          dragging ? "border-navy-700 bg-navy-50" : "border-gray-300",
           message && "border-danger-400",
           disabled && "pointer-events-none opacity-60"
         )}
@@ -76,13 +76,13 @@ export function Dropzone({ onFileSelected, disabled, className, error }: Dropzon
         <div
           className={cn(
             "flex h-14 w-14 items-center justify-center rounded-2xl",
-            message ? "bg-danger-50" : "bg-blue-50"
+            message ? "bg-danger-50" : "bg-navy-50"
           )}
         >
           {message ? (
             <X aria-hidden className="h-7 w-7 text-danger-600" />
           ) : (
-            <ArrowUpFromLine aria-hidden className="h-7 w-7 text-blue-600" />
+            <ArrowUpFromLine aria-hidden className="h-7 w-7 text-navy-800" />
           )}
         </div>
         {selected && !message ? (
@@ -145,7 +145,7 @@ export function Dropzone({ onFileSelected, disabled, className, error }: Dropzon
           Secure Upload
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <FileText aria-hidden className="h-3.5 w-3.5 text-blue-600" />
+          <FileText aria-hidden className="h-3.5 w-3.5 text-navy-600" />
           Fast Processing
         </span>
         <span className="inline-flex items-center gap-1.5">

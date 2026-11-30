@@ -16,9 +16,9 @@ import {
 import { Avatar } from "@/components/ui/avatar";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { useClickOutside } from "@/hooks/use-click-outside";
-import { useNotifications } from "@/hooks/use-store";
+import { useAuthSession, useNotifications } from "@/hooks/use-store";
 import { breadcrumbsFor } from "@/lib/breadcrumbs";
-import { CURRENT_USER } from "@/lib/constants";
+import { initials } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { authService } from "@/services/authService";
 
@@ -33,6 +33,10 @@ export function Header({ collapsed, onToggleSidebar, onOpenMobileSidebar }: Head
   const router = useRouter();
   const notifications = useNotifications();
   const unreadCount = notifications.filter((n) => !n.read).length;
+  const session = useAuthSession();
+  const sessionUser = session.user;
+  const displayName = sessionUser?.name?.trim() || "Demo User";
+  const displayEmail = sessionUser?.email ?? "";
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   useClickOutside(menuRef, () => setMenuOpen(false));
@@ -89,12 +93,14 @@ export function Header({ collapsed, onToggleSidebar, onOpenMobileSidebar }: Head
           aria-haspopup="menu"
           aria-expanded={menuOpen}
         >
-          <Avatar initials={CURRENT_USER.initials} />
+          <Avatar initials={initials(displayName)} />
           <span className="hidden text-left sm:block">
             <span className="block text-sm font-semibold leading-tight text-navy-900">
-              {CURRENT_USER.name}
+              {displayName}
             </span>
-            <span className="block text-xs leading-tight text-gray-500">{CURRENT_USER.team}</span>
+            {displayEmail ? (
+              <span className="block text-xs leading-tight text-gray-500">{displayEmail}</span>
+            ) : null}
           </span>
           <ChevronDown
             aria-hidden="true"
@@ -111,8 +117,10 @@ export function Header({ collapsed, onToggleSidebar, onOpenMobileSidebar }: Head
             className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-card"
           >
             <div className="border-b border-gray-100 px-4 py-3">
-              <p className="text-sm font-semibold text-navy-900">{CURRENT_USER.name}</p>
-              <p className="truncate text-xs text-gray-500">{CURRENT_USER.email}</p>
+              <p className="text-sm font-semibold text-navy-900">{displayName}</p>
+              {displayEmail ? (
+                <p className="truncate text-xs text-gray-500">{displayEmail}</p>
+              ) : null}
             </div>
             <div className="p-1.5">
               <Link

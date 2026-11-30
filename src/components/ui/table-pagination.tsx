@@ -76,7 +76,7 @@ export function TablePagination({
               onClick={() => onPageChange(item)}
               className={cn(
                 "inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-xs font-medium",
-                item === currentPage ? "bg-blue-600 text-white" : "text-gray-600 hover:bg-gray-100"
+                item === currentPage ? "bg-navy-800 text-white" : "text-gray-600 hover:bg-gray-100"
               )}
             >
               {item}

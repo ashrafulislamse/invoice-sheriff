@@ -30,8 +30,8 @@ export function EmptyState({
       )}
     >
       {illustration ?? (
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50">
-          <Icon aria-hidden className="h-7 w-7 text-blue-600" />
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-50">
+          <Icon aria-hidden className="h-7 w-7 text-navy-800" />
         </div>
       )}
       <h3 className="text-base font-semibold text-navy-900">{title}</h3>

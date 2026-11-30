@@ -56,7 +56,7 @@ export default function SignUpPage() {
       <AuthShell>
         <div className="flex flex-col items-center gap-4 rounded-xl border border-gray-200 bg-white p-8 text-center shadow-card">
           <CircleCheck aria-hidden className="h-10 w-10 text-success-600" />
-          <h1 className="text-xl font-bold tracking-tight text-navy-900">
+          <h1 className="display-font text-xl font-bold tracking-tight text-navy-900">
             Account created successfully.
           </h1>
           <p className="text-sm text-gray-500">
@@ -70,7 +70,7 @@ export default function SignUpPage() {
           </Button>
           <p className="text-xs text-gray-400">
             Already signed in elsewhere?{" "}
-            <Link href="/dashboard" className="font-medium text-blue-600 hover:underline">
+            <Link href="/dashboard" className="font-medium text-navy-800 hover:underline">
               Go to Dashboard
             </Link>
           </p>
@@ -82,7 +82,7 @@ export default function SignUpPage() {
   return (
     <AuthShell>
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-bold tracking-tight text-navy-900">Create your account</h1>
+        <h1 className="display-font text-2xl font-bold tracking-tight text-navy-900">Create your account</h1>
         <p className="text-sm text-gray-500">Get started with Invoice Sheriff</p>
       </div>
 
@@ -177,7 +177,7 @@ export default function SignUpPage() {
 
       <p className="text-center text-sm text-gray-500">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-blue-600 hover:text-blue-700 hover:underline">
+        <Link href="/login" className="font-medium text-navy-800 hover:text-navy-600 hover:underline">
           Sign in
         </Link>
       </p>

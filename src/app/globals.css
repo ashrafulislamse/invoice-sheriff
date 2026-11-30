@@ -54,6 +54,8 @@
   --color-success-50: #f0fdf4;
   --color-success-100: #dcfce7;
   --color-success-200: #bbf7d0;
+  --color-success-300: #86efac;
+  --color-success-400: #4ade80;
   --color-success-500: #22c55e;
   --color-success-600: #16a34a;
   --color-success-700: #15803d;
@@ -62,6 +64,8 @@
   --color-warning-50: #fffbeb;
   --color-warning-100: #fef3c7;
   --color-warning-200: #fde68a;
+  --color-warning-300: #fcd34d;
+  --color-warning-400: #fbbf24;
   --color-warning-500: #f59e0b;
   --color-warning-600: #d97706;
   --color-warning-700: #b45309;
@@ -70,6 +74,8 @@
   --color-danger-50: #fef2f2;
   --color-danger-100: #fee2e2;
   --color-danger-200: #fecaca;
+  --color-danger-300: #fca5a5;
+  --color-danger-400: #f87171;
   --color-danger-500: #ef4444;
   --color-danger-600: #dc2626;
   --color-danger-700: #b91c1c;
@@ -102,6 +108,11 @@
   --color-text-secondary: #475569;
   --color-text-muted: #64748b;
 
+  /* Semantic — primary action color (navy) */
+  --color-primary: var(--color-navy-800);
+  --color-primary-hover: var(--color-navy-700);
+  --color-primary-active: var(--color-navy-900);
+
   /* Typography */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -122,8 +133,8 @@
     0 8px 20px -4px rgb(20 37 63 / 0.1), 0 2px 6px -2px rgb(20 37 63 / 0.05);
   --shadow-raised: 0 4px 8px -2px rgb(20 37 63 / 0.08),
     0 16px 32px -8px rgb(20 37 63 / 0.14);
-  --shadow-focus: 0 0 0 3px rgb(37 99 235 / 0.22),
-    0 1px 2px 0 rgb(30 64 175 / 0.15);
+  --shadow-focus: 0 0 0 3px rgb(201 150 43 / 0.25),
+    0 1px 2px 0 rgb(134 89 31 / 0.15);
 
   /* Radius — tight and precise; premium finance reads crisper with
      smaller radii than the consumer default */
@@ -146,7 +157,7 @@ body {
 }
 
 ::selection {
-  @apply bg-blue-100 text-blue-900;
+  @apply bg-navy-100 text-navy-950;
 }
 
 /* Custom scrollbar for a polished feel */
@@ -168,17 +179,14 @@ body {
 
 /* Focus visible — accessible, consistent focus ring */
 :focus-visible {
-  outline: 2px solid var(--color-blue-600);
+  outline: 2px solid var(--color-brass-500);
   outline-offset: 2px;
   box-shadow: var(--shadow-focus);
 }
 
-/* App canvas — faint navy-tinted gradient so white surfaces sit on depth */
+/* App canvas — flat neutral background; depth comes from surfaces, not decoration */
 .app-canvas {
-  background:
-    radial-gradient(1200px 600px at 80% -10%, rgb(37 99 235 / 0.05), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgb(20 37 63 / 0.04), transparent 55%),
-    var(--color-background);
+  background: var(--color-background);
 }
 
 /* Data numerals — every amount, %, count and document ID */
@@ -199,16 +207,3 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* Brass hairline — the sheriff signature, used once per view */
-.brass-rule {
-  background: linear-gradient(90deg, var(--color-brass-400), var(--color-brass-200) 60%, transparent);
-}
-
-/* Card entrance sheen — a 1px top highlight for a crisper edge */
-.card-sheen {
-  background-image: linear-gradient(
-    to bottom,
-    rgb(255 255 255 / 0.9),
-    rgb(255 255 255 / 0)
-  );
-}

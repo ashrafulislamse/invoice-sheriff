@@ -65,7 +65,7 @@ export default function LoginPage() {
   return (
     <AuthShell>
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-bold tracking-tight text-navy-900">Welcome Back!</h1>
+        <h1 className="display-font text-2xl font-bold tracking-tight text-navy-900">Welcome Back!</h1>
         <p className="text-sm text-gray-500">Sign in to continue to Invoice Sheriff</p>
       </div>
 
@@ -100,7 +100,7 @@ export default function LoginPage() {
           />
           <Link
             href="/forgot-password"
-            className="text-xs font-medium text-blue-600 hover:text-blue-700 hover:underline"
+            className="text-xs font-medium text-navy-800 hover:text-navy-600 hover:underline"
           >
             Forgot password?
           </Link>
@@ -126,7 +126,7 @@ export default function LoginPage() {
         size="lg"
         className="w-full"
         loading={enteringDemo}
-        icon={<Sparkles aria-hidden className="h-4 w-4 text-blue-600" />}
+        icon={<Sparkles aria-hidden className="h-4 w-4" />}
         onClick={() => void continueAsDemo()}
       >
         {enteringDemo ? "Entering Demo..." : "Continue as Demo User"}
@@ -147,7 +147,7 @@ export default function LoginPage() {
 
       <p className="text-center text-sm text-gray-500">
         Don&apos;t have an account?{" "}
-        <Link href="/signup" className="font-medium text-blue-600 hover:text-blue-700 hover:underline">
+        <Link href="/signup" className="font-medium text-navy-800 hover:text-navy-600 hover:underline">
           Sign up
         </Link>
       </p>
@@ -158,7 +158,7 @@ export default function LoginPage() {
             Connected to the Invoice Sheriff API — use{" "}
             <code className="rounded bg-gray-100 px-1 py-0.5">ashraful.islam@invoicesheriff.io</code> /{" "}
             <code className="rounded bg-gray-100 px-1 py-0.5">Sheriff2026!</code>, or{" "}
-            <Link href="/signup" className="text-blue-600 hover:underline">
+            <Link href="/signup" className="font-medium text-navy-800 hover:underline">
               create an account
             </Link>
             .
