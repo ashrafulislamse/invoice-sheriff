@@ -170,7 +170,7 @@ frontend; the upload page has one-click buttons for each.
 | `invoice_INV1047.pdf` | Missing PO → manual review | references PO-5099, which doesn't exist |
 | `invoice_INV1053.pdf` | Processing error → retry flow | genuinely corrupt PDF bytes |
 
-Seeded demo account: `jahid.hasan@invoicesheriff.io` / `Sheriff2026!`
+Seeded demo account: `ashraful.islam@invoicesheriff.io` / `Sheriff2026!`
 (real bcrypt hash; "Continue as Demo" creates a real backend session).
 
 ## Layout

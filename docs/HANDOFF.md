@@ -13,7 +13,7 @@ including env files.
 | Health check | https://invoice-sheriff-api.ashrafulislamse.workers.dev/api/health |
 
 - Cloudflare account: zingswiftofficial@gmail.com ("Founder@nexauro.io's Account"), Workers Paid
-- Sign in with: `jahid.hasan@invoicesheriff.io` / `Sheriff2026!` (or "Continue as Demo User")
+- Sign in with: `ashraful.islam@invoicesheriff.io` / `Sheriff2026!` (or "Continue as Demo User")
 - Backend uses **Fireworks AI** (`accounts/fireworks/models/glm-5p3-flash`) called directly via its
   OpenAI-compatible API — billed on the account's own Fireworks API key. Set it with
   `npx wrangler secret put FIREWORKS_API_KEY` in `worker/` (or the mirrored `C:\Users\ashra\invoice-sheriff-worker`)

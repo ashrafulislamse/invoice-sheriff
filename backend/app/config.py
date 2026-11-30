@@ -76,6 +76,6 @@ AGENT_TIMEOUT_SECONDS: int = int(os.environ.get("AGENT_TIMEOUT_SECONDS", "150"))
 PORT: int = int(os.environ.get("PORT", "8080"))
 
 # Seed credentials for the demo account created by `python -m app.seed`.
-DEMO_EMAIL: str = os.environ.get("DEMO_EMAIL", "jahid.hasan@invoicesheriff.io")
+DEMO_EMAIL: str = os.environ.get("DEMO_EMAIL", "ashraful.islam@invoicesheriff.io")
 DEMO_PASSWORD: str = os.environ.get("DEMO_PASSWORD", "Sheriff2026!")
-DEMO_USER_NAME: str = os.environ.get("DEMO_USER_NAME", "Jahid Hasan")
+DEMO_USER_NAME: str = os.environ.get("DEMO_USER_NAME", "Ashraful Islam")

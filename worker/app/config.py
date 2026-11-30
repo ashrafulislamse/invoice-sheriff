@@ -30,9 +30,9 @@ _DEFAULTS = {
     # Hard timeout for one full agentic verification run.
     "AGENT_TIMEOUT_SECONDS": "150",
     # Demo account (created by the seed on first boot).
-    "DEMO_EMAIL": "jahid.hasan@invoicesheriff.io",
+    "DEMO_EMAIL": "ashraful.islam@invoicesheriff.io",
     "DEMO_PASSWORD": "Sheriff2026!",
-    "DEMO_USER_NAME": "Jahid Hasan",
+    "DEMO_USER_NAME": "Ashraful Islam",
     # Google Sign-In (optional) — when set, ID tokens are verified against it.
     "GOOGLE_CLIENT_ID": "",
 }
