@@ -87,7 +87,7 @@ Top 15, ordered by impact/effort:
 
 **Dead code:** `POST /api/invoices/{id}/advance`, `GET /api/invoices/{id}/activity` (no frontend consumer); "Muted" badge (flag always false); `isSimulated` in api.ts; "Manage Billing"/"Talk to Sales" toast-only; language select (no i18n). Also: D1 sessions have no TTL; CORS `allow_origins=["*"]`.
 
-## 5. R1 scope — "Quiet chrome" (recommended first release)
+## 5. R1 scope — "Quiet chrome" (recommended first release) — ✅ SHIPPED 30 Nov 2026
 
 1. Design-system fixes (§1) + button variant + focus rings
 2. Blue→navy/brass sweep across the 38-file heat list (§2)
