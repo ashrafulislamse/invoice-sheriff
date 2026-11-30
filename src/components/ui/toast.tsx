@@ -28,11 +28,11 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 
 let toastCounter = 0;
 
-const VARIANT_STYLES: Record<ToastVariant, { icon: typeof CheckCircle2; iconClass: string; bar: string }> = {
-  success: { icon: CheckCircle2, iconClass: "text-success-600", bar: "bg-success-500" },
-  error: { icon: XCircle, iconClass: "text-danger-600", bar: "bg-danger-500" },
-  warning: { icon: TriangleAlert, iconClass: "text-warning-600", bar: "bg-warning-500" },
-  info: { icon: Info, iconClass: "text-blue-600", bar: "bg-blue-500" },
+const VARIANT_STYLES: Record<ToastVariant, { icon: typeof CheckCircle2; iconClass: string }> = {
+  success: { icon: CheckCircle2, iconClass: "text-success-600" },
+  error: { icon: XCircle, iconClass: "text-danger-600" },
+  warning: { icon: TriangleAlert, iconClass: "text-warning-600" },
+  info: { icon: Info, iconClass: "text-blue-600" },
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
@@ -68,26 +68,23 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <div
               key={t.id}
               role="status"
-              className="pointer-events-auto relative overflow-hidden rounded-xl border border-gray-200 bg-white shadow-card-hover"
+              className="pointer-events-auto flex items-start gap-3 rounded-xl border border-gray-200 bg-white py-3 pl-4 pr-3 shadow-card-hover"
             >
-              <span className={cn("absolute inset-y-0 left-0 w-1", style.bar)} />
-              <div className="flex items-start gap-3 py-3 pl-5 pr-3">
-                <Icon className={cn("mt-0.5 h-5 w-5 shrink-0", style.iconClass)} />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-navy-900">{t.title}</p>
-                  {t.description ? (
-                    <p className="mt-0.5 break-words text-sm text-gray-600">{t.description}</p>
-                  ) : null}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => dismiss(t.id)}
-                  aria-label="Dismiss notification"
-                  className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+              <Icon className={cn("mt-0.5 h-5 w-5 shrink-0", style.iconClass)} />
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold text-navy-900">{t.title}</p>
+                {t.description ? (
+                  <p className="mt-0.5 break-words text-sm text-gray-600">{t.description}</p>
+                ) : null}
               </div>
+              <button
+                type="button"
+                onClick={() => dismiss(t.id)}
+                aria-label="Dismiss notification"
+                className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
           );
         })}

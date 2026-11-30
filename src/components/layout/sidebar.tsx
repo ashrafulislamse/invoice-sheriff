@@ -15,6 +15,7 @@ import {
   Upload,
 } from "lucide-react";
 import { SETTINGS_SUBNAV } from "@/lib/constants";
+import { useInvoices } from "@/hooks/use-store";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 
@@ -51,6 +52,13 @@ export function Sidebar({ collapsed, mobileOpen, onMobileClose }: SidebarProps) 
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const section = searchParams.get("section") ?? "general";
+  const invoices = useInvoices();
+  const pendingReviews = invoices.filter(
+    (inv) =>
+      inv.status === "mismatch" ||
+      inv.status === "missing_po" ||
+      inv.status === "pending_approval"
+  ).length;
 
   const settingsActive =
     pathname === "/settings" ||
@@ -98,6 +106,7 @@ export function Sidebar({ collapsed, mobileOpen, onMobileClose }: SidebarProps) 
               {group.items.map((item) => {
                 const Icon = item.icon;
                 const active = isMainActive(item.href);
+                const badge = item.href === "/approvals" && pendingReviews > 0 ? pendingReviews : null;
                 return (
                   <Link
                     key={item.href}
@@ -117,10 +126,26 @@ export function Sidebar({ collapsed, mobileOpen, onMobileClose }: SidebarProps) 
                       aria-hidden="true"
                       className={cn(
                         "h-[18px] w-[18px] shrink-0 transition-colors",
-                        active ? "text-white" : "text-white/55 group-hover:text-white"
+                        active
+                          ? "text-brass-300"
+                          : "text-white/55 group-hover:text-white"
                       )}
                     />
-                    {!collapsed ? <span className="truncate">{item.label}</span> : null}
+                    {!collapsed ? (
+                      <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                    ) : null}
+                    {!collapsed && badge ? (
+                      <span
+                        className={cn(
+                          "shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-4",
+                          active
+                            ? "bg-brass-400/25 text-brass-200"
+                            : "bg-white/10 text-white/75 group-hover:bg-white/15"
+                        )}
+                      >
+                        {badge}
+                      </span>
+                    ) : null}
                   </Link>
                 );
               })}
@@ -182,6 +207,11 @@ export function Sidebar({ collapsed, mobileOpen, onMobileClose }: SidebarProps) 
           <HelpCircle aria-hidden="true" className="h-4 w-4 shrink-0" />
           {!collapsed ? <span>Need Help?</span> : null}
         </Link>
+        {!collapsed ? (
+          <p className="px-3 pt-1 text-[11px] leading-4 text-white/35">
+            © 2026 Invoice Sheriff · v0.1.0
+          </p>
+        ) : null}
       </div>
     </div>
   );
