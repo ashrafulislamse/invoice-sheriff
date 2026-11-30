@@ -16,9 +16,10 @@ from typing import Any, Dict, List, Optional
 
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from pydantic import BaseModel
 
-from app import config, data, ids, passwords, pipeline, runtime, seed
+from app import config, data, ids, passwords, pipeline, runtime, seed, storage
 from app.agent import extraction, tools
 from app.data import APP_STATE, AUDIT_EVENTS, INTEGRATIONS, INVOICES, SESSIONS, TEAMS, USERS
 
@@ -175,6 +176,11 @@ async def signin(payload: SignInRequest) -> Dict[str, Any]:
         payload.password, password_hash
     ):
         return {"ok": False, "error": "Invalid email or password."}
+    if user.get("status") != "active":
+        return {
+            "ok": False,
+            "error": "This account has been deactivated. Contact an administrator.",
+        }
     token = await _create_session(user, "password")
     await data.add_audit_event(
         {
@@ -401,6 +407,35 @@ async def invoice_activity(invoice_id: str, request: Request) -> List[Dict[str, 
         for event in await data.sorted_audit_events()
         if event.get("invoiceId") == invoice["id"]
     ]
+
+
+@app.get("/api/invoices/{invoice_id}/pdf")
+async def download_invoice_pdf(invoice_id: str, request: Request) -> Response:
+    """Serves the original stored PDF for one invoice as a download."""
+    await _require_user(request)
+    invoice = await data.find_invoice(invoice_id)
+    if not invoice:
+        raise HTTPException(status_code=404, detail="Invoice not found.")
+    pdf_uri = invoice.get("pdfUri")
+    if not pdf_uri:
+        raise HTTPException(
+            status_code=404, detail="No original PDF was stored for this invoice."
+        )
+    pdf_bytes = await storage.load_invoice_pdf(pdf_uri)
+    if pdf_bytes is None:
+        raise HTTPException(
+            status_code=404, detail="PDF content could not be read from storage."
+        )
+    documents = invoice.get("documents") or []
+    raw_name = (documents[0].get("name") if documents else "") or ""
+    filename = re.sub(r'[\r\n"]', "", raw_name).strip()
+    if not filename:
+        filename = f"{invoice.get('invoiceNumber') or 'invoice'}.pdf"
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
 
 
 @app.post("/api/invoices/upload")
