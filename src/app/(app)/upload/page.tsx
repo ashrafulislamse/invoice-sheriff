@@ -54,6 +54,31 @@ const DEMO_FILES = [
     label: "Processing Error · retry",
     description: "Extraction fails mid-run → demonstrates the retry flow.",
   },
+  {
+    name: "invoice_INV1054.pdf",
+    label: "Multi-page · 3 pages",
+    description: "Line items spread across 3 pages → stitched and auto-approved.",
+  },
+  {
+    name: "invoice_INV1055.pdf",
+    label: "USD Invoice · auto-approve",
+    description: "US-dollar invoice matches PO-5010 exactly → approved.",
+  },
+  {
+    name: "invoice_INV1056.pdf",
+    label: "EUR Invoice · price mismatch",
+    description: "Euro freight priced €3,050 vs PO €2,400 → routed for approval.",
+  },
+  {
+    name: "invoice_INV1057.pdf",
+    label: "Scanned Image · no text layer",
+    description: "Image-only scan → the agent honestly reports it cannot read it.",
+  },
+  {
+    name: "invoice_INV1058.pdf",
+    label: "Bilingual · Bahasa + 中文",
+    description: "Malay/Chinese line items matched via item codes → auto-approved.",
+  },
 ] as const;
 
 const HOW_IT_WORKS = [

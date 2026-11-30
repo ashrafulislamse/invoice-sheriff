@@ -1,0 +1,78 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 914 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 50 780 Tm
+(SINGAPORE CLOUD PTE. LTD.) Tj
+/F1 11 Tf
+1 0 0 1 50 762 Tm
+(1 Raffles Place, Tower 2, Singapore 048616) Tj
+/F1 11 Tf
+1 0 0 1 50 736 Tm
+(Invoice Number: INV-1055) Tj
+/F1 11 Tf
+1 0 0 1 50 718 Tm
+(PO Number: PO-5010) Tj
+/F1 11 Tf
+1 0 0 1 50 700 Tm
+(Invoice Date: 2026-08-27) Tj
+/F1 11 Tf
+1 0 0 1 50 682 Tm
+(Due Date: 2026-09-26) Tj
+/F1 11 Tf
+1 0 0 1 50 664 Tm
+(Payment Terms: Net 30) Tj
+/F1 11 Tf
+1 0 0 1 50 646 Tm
+(Vendor Tax ID: 201812345K) Tj
+/F1 11 Tf
+1 0 0 1 50 628 Tm
+(Currency: USD) Tj
+/F1 11 Tf
+1 0 0 1 50 602 Tm
+(Line Items:) Tj
+/F1 11 Tf
+1 0 0 1 50 584 Tm
+(ITEM| CLD-RNT2 | Managed Cloud Rental - Zone 2 | 3 | 900.00 | 2700.00) Tj
+/F1 11 Tf
+1 0 0 1 50 566 Tm
+(ITEM| BKP-STD | Automated Backups - Standard | 1 | 300.00 | 300.00) Tj
+/F1 11 Tf
+1 0 0 1 50 540 Tm
+(Subtotal: 3000.00) Tj
+/F1 11 Tf
+1 0 0 1 50 522 Tm
+(Tax: 0.00) Tj
+/F1 11 Tf
+1 0 0 1 50 504 Tm
+(Total: 3000.00) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001205 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1275
+%%EOF

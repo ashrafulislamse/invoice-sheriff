@@ -294,6 +294,66 @@ DEMO_INVOICES: Dict[str, Dict[str, Any]] = {
         "extractionConfidence": 0, "extractionMode": "demo",
         "lineItems": [],
     },
+    "1054": {
+        "invoiceNumber": "INV-1054", "vendor": "XYZ Technologies",
+        "vendorTaxId": "201901234560", "poNumber": "PO-5002",
+        "invoiceDate": "2026-08-27", "dueDate": "2026-09-26", "paymentTerms": "Net 30",
+        "currency": "MYR", "subtotal": 12400, "taxAmount": 0, "totalAmount": 12400,
+        "extractionConfidence": 99.1, "extractionMode": "demo",
+        "lineItems": [
+            {"description": "Cisco Catalyst 9200L Switch", "itemCode": "HWR-C9200L-24P",
+             "quantity": 2, "unitPrice": 4800, "amount": 9600},
+            {"description": "10G SFP+ Transceiver Modules", "itemCode": "NET-SFP10G",
+             "quantity": 4, "unitPrice": 700, "amount": 2800},
+        ],
+    },
+    "1055": {
+        "invoiceNumber": "INV-1055", "vendor": "Singapore Cloud Pte. Ltd.",
+        "vendorTaxId": "201812345K", "poNumber": "PO-5010",
+        "invoiceDate": "2026-08-27", "dueDate": "2026-09-26", "paymentTerms": "Net 30",
+        "currency": "USD", "subtotal": 3000, "taxAmount": 0, "totalAmount": 3000,
+        "extractionConfidence": 98.8, "extractionMode": "demo",
+        "lineItems": [
+            {"description": "Managed Cloud Rental - Zone 2", "itemCode": "CLD-RNT2",
+             "quantity": 3, "unitPrice": 900, "amount": 2700},
+            {"description": "Automated Backups - Standard", "itemCode": "BKP-STD",
+             "quantity": 1, "unitPrice": 300, "amount": 300},
+        ],
+    },
+    "1056": {
+        "invoiceNumber": "INV-1056", "vendor": "Euro Logistik GmbH",
+        "vendorTaxId": "DE812345678", "poNumber": "PO-5011",
+        "invoiceDate": "2026-08-27", "dueDate": "2026-09-26", "paymentTerms": "Net 30",
+        "currency": "EUR", "subtotal": 3050, "taxAmount": 0, "totalAmount": 3050,
+        "extractionConfidence": 97.9, "extractionMode": "demo",
+        "lineItems": [
+            {"description": "Sea Freight Port Klang - Hamburg", "itemCode": "FRT-HAMB",
+             "quantity": 1, "unitPrice": 3050, "amount": 3050},
+        ],
+    },
+    "1057": {
+        "invoiceNumber": "INV-1057", "vendor": "Unknown Vendor (scanned image)",
+        "vendorTaxId": None, "poNumber": None,
+        "invoiceDate": None, "dueDate": None, "paymentTerms": None,
+        "currency": "MYR", "subtotal": 0, "taxAmount": 0, "totalAmount": 0,
+        "extractionConfidence": 0, "extractionMode": "demo",
+        "lineItems": [],
+    },
+    "1058": {
+        "invoiceNumber": "INV-1058", "vendor": "Teknologi Gemilang Sdn. Bhd.",
+        "vendorTaxId": "202312998877", "poNumber": "PO-5005",
+        "invoiceDate": "2026-08-28", "dueDate": "2026-09-27", "paymentTerms": "Net 30",
+        "currency": "MYR", "subtotal": 7690, "taxAmount": 0, "totalAmount": 7690,
+        "extractionConfidence": 96.4, "extractionMode": "demo",
+        "lineItems": [
+            {"description": "Kertas A4 Premium (Sebekas) / 高级A4纸", "itemCode": "PP-A4C",
+             "quantity": 40, "unitPrice": 88, "amount": 3520},
+            {"description": "Toner Hitam Kekal / 黑色碳粉", "itemCode": "TN-BLKH",
+             "quantity": 12, "unitPrice": 320, "amount": 3840},
+            {"description": "Pengapit Berat / 重型订书机", "itemCode": "ST-HD01",
+             "quantity": 6, "unitPrice": 55, "amount": 330},
+        ],
+    },
 }
 
 

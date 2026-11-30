@@ -3018,6 +3018,42 @@
         }
       ],
       "totalAmount": 4200
+    },
+    {
+      "poNumber": "PO-5010",
+      "vendor": "Singapore Cloud Pte. Ltd.",
+      "status": "open",
+      "issuedDate": "2026-08-20T09:00:00+08:00",
+      "lineItems": [
+        {
+          "description": "Managed Cloud Rental - Zone 2",
+          "itemCode": "CLD-RNT2",
+          "quantity": 3,
+          "unitPrice": 900
+        },
+        {
+          "description": "Automated Backups - Standard",
+          "itemCode": "BKP-STD",
+          "quantity": 1,
+          "unitPrice": 300
+        }
+      ],
+      "totalAmount": 3000
+    },
+    {
+      "poNumber": "PO-5011",
+      "vendor": "Euro Logistik GmbH",
+      "status": "open",
+      "issuedDate": "2026-08-21T09:00:00+08:00",
+      "lineItems": [
+        {
+          "description": "Sea Freight Port Klang - Hamburg",
+          "itemCode": "FRT-HAMB",
+          "quantity": 1,
+          "unitPrice": 2400
+        }
+      ],
+      "totalAmount": 2400
     }
   ],
   "auditEvents": [

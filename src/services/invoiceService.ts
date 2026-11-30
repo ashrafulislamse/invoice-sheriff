@@ -54,6 +54,11 @@ function resolveOutcome(name: string, nextNumber: string): { outcome: DemoOutcom
   if (n.includes("1022")) return { outcome: "matched", invoiceNumber: "INV-1022" };
   if (n.includes("1047")) return { outcome: "missing_po", invoiceNumber: "INV-1047" };
   if (n.includes("1053")) return { outcome: "error", invoiceNumber: "INV-1053" };
+  if (n.includes("1054")) return { outcome: "matched", invoiceNumber: "INV-1054" };
+  if (n.includes("1055")) return { outcome: "matched", invoiceNumber: "INV-1055" };
+  if (n.includes("1056")) return { outcome: "mismatch", invoiceNumber: "INV-1056" };
+  if (n.includes("1057")) return { outcome: "error", invoiceNumber: "INV-1057" };
+  if (n.includes("1058")) return { outcome: "matched", invoiceNumber: "INV-1058" };
   if (n.includes("1024")) return { outcome: "error", invoiceNumber: "INV-1024" };
   if (n.includes("1025")) return { outcome: "error", invoiceNumber: "INV-1025" };
   if (/(bad|corrupt|broken|error)/.test(n)) {
