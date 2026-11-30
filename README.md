@@ -13,8 +13,8 @@ never be auto-approved.
 
 | | |
 | --- | --- |
-| **App** | [invoice-sheriff-web.ashrafulislamse.workers.dev](https://invoice-sheriff-web.ashrafulislamse.workers.dev) |
-| **API health** | [invoice-sheriff-api.ashrafulislamse.workers.dev/api/health](https://invoice-sheriff-api.ashrafulislamse.workers.dev/api/health) |
+| **App** | [invoice.ashrafulislam.dev](https://invoice.ashrafulislam.dev) |
+| **API health** | [invoice-api.ashrafulislam.dev/api/health](https://invoice-api.ashrafulislam.dev/api/health) |
 | **Sign in** | `ashraful.islam@invoicesheriff.io` / `Sheriff2026!` |
 | **Or** | **Continue as Demo User** — one click, no credentials |
 
@@ -90,7 +90,7 @@ upload journeys, approvals, audit trail, retry and sessions. It is
 idempotent — safe to re-run against the same live database:
 
 ```bash
-bash scripts/smoke-test.sh https://invoice-sheriff-api.ashrafulislamse.workers.dev
+bash scripts/smoke-test.sh https://invoice-api.ashrafulislam.dev
 ```
 
 Latest run against the live API: **34 passed, 0 failed**.
@@ -117,7 +117,7 @@ the whole product is testable offline.
 
 ```bash
 # frontend
-echo "NEXT_PUBLIC_API_URL=https://invoice-sheriff-api.<subdomain>.workers.dev" > .env.local
+echo "NEXT_PUBLIC_API_URL=https://invoice-api.ashrafulislam.dev" > .env.local
 npm run deploy:worker
 
 # api (Windows: worker/deploy.cmd — mirrors to C: and runs pywrangler there)

@@ -5,6 +5,7 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["python_workers"],
   "observability": { "enabled": true },
+  "routes": [ { "pattern": "invoice-api.ashrafulislam.dev", "custom_domain": true } ],
   "d1_databases": [
     {
       "binding": "DB",
