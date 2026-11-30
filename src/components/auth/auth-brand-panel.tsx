@@ -1,51 +1,8 @@
 "use client";
 
-import {
-  BadgeCheck,
-  FileSearch,
-  ScanLine,
-  ScrollText,
-  ShieldAlert,
-} from "lucide-react";
+import { BadgeCheck, FileSearch, ScrollText } from "lucide-react";
 import { APP_NAME, APP_TAGLINE } from "@/lib/constants";
 import { apiEnabled } from "@/lib/api";
-
-const FEATURES = [
-  { icon: ScanLine, title: "Smart Invoice Extraction" },
-  { icon: FileSearch, title: "PO Matching" },
-  { icon: ShieldAlert, title: "Discrepancy Detection" },
-  { icon: BadgeCheck, title: "Approval Routing" },
-  { icon: ScrollText, title: "Audit Trail" },
-] as const;
-
-/** Compact document illustration — subtle, on-brand, no external asset. */
-function InvoiceIllustration() {
-  return (
-    <div
-      aria-hidden
-      className="card-sheen w-44 rounded-xl border border-white/20 bg-white/10 p-3.5 shadow-raised backdrop-blur-sm"
-    >
-      <div className="flex items-center justify-between">
-        <span className="h-2.5 w-2.5 rounded-sm bg-sky-300/90" />
-        <span className="h-2.5 w-14 rounded-full bg-white/30" />
-      </div>
-      <div className="mt-3.5 flex flex-col gap-1.5">
-        <span className="h-1.5 w-full rounded-full bg-white/25" />
-        <span className="h-1.5 w-4/5 rounded-full bg-white/20" />
-        <span className="h-1.5 w-3/5 rounded-full bg-white/15" />
-      </div>
-      <div className="mt-3.5 flex items-end justify-between">
-        <div className="flex w-2/3 flex-col gap-1">
-          <span className="h-1.5 w-full rounded-full bg-white/20" />
-          <span className="h-1.5 w-5/6 rounded-full bg-white/15" />
-        </div>
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 ring-2 ring-blue-400/40">
-          <BadgeCheck className="h-3.5 w-3.5 text-white" />
-        </span>
-      </div>
-    </div>
-  );
-}
 
 /** Left marketing panel of the split-screen authentication layout. */
 export function AuthBrandPanel() {
@@ -87,42 +44,67 @@ export function AuthBrandPanel() {
 
       <div className="relative flex flex-col gap-12">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 shadow-lg shadow-blue-600/30">
-            <FileSearch aria-hidden className="h-5 w-5 text-white" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-b from-navy-700 to-navy-900 ring-1 ring-brass-400/40">
+            <FileSearch aria-hidden className="h-5 w-5 text-brass-300" />
           </span>
           <div className="flex flex-col">
-            <span className="text-lg font-bold tracking-tight">{APP_NAME}</span>
-            <span className="text-xs text-navy-200">{APP_TAGLINE}</span>
+            <span className="display-font text-lg font-bold tracking-tight">{APP_NAME}</span>
+            <span className="text-xs text-blue-200/60">{APP_TAGLINE}</span>
           </div>
         </div>
 
-        <div className="flex max-w-md flex-col gap-5">
-          <h2 className="text-3xl font-bold leading-snug tracking-tight xl:text-4xl">
-            AI-Powered Invoice Verification Agent
+        <div className="flex max-w-md flex-col gap-6">
+          <h2 className="display-font text-3xl font-bold leading-snug tracking-tight xl:text-4xl">
+            Every invoice verified{" "}
+            <span className="text-brass-300">before</span> a human sees it.
           </h2>
-          <p className="text-sm leading-relaxed text-navy-200">
-            Automatically verify invoices, match them with purchase orders, detect
-            discrepancies, and streamline approvals.
+          <p className="text-sm leading-relaxed text-blue-100/70">
+            An autonomous agent reads the PDF, matches every line against the purchase
+            order, and auto-approves clean invoices. Only genuine discrepancies reach
+            your approval queue.
           </p>
-          <InvoiceIllustration />
+
+          {/* Live agent trace — what the product actually does */}
+          <div className="card-sheen w-72 rounded-xl border border-white/10 bg-white/[0.06] p-4 shadow-raised backdrop-blur-sm">
+            <div className="flex items-center justify-between">
+              <span className="doc-id text-blue-100/80">INV-1022.pdf</span>
+              <span className="rounded-full bg-success-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-success-300 ring-1 ring-success-400/30">
+                Auto-approved
+              </span>
+            </div>
+            <ol className="mt-3 flex flex-col gap-2 text-xs text-blue-100/70">
+              <li className="flex items-center gap-2">
+                <BadgeCheck aria-hidden className="h-3.5 w-3.5 text-success-400" />
+                Extraction complete — 2 line items, RM 12,400.00
+              </li>
+              <li className="flex items-center gap-2">
+                <BadgeCheck aria-hidden className="h-3.5 w-3.5 text-success-400" />
+                Matched PO-5002 — every line within tolerance
+              </li>
+              <li className="flex items-center gap-2">
+                <BadgeCheck aria-hidden className="h-3.5 w-3.5 text-success-400" />
+                Confidence 99.3% — approved without human touch
+              </li>
+            </ol>
+          </div>
         </div>
       </div>
 
-      <div className="relative flex flex-col gap-8">
-        <ul className="flex max-w-md flex-col gap-3.5">
-          {FEATURES.map(({ icon: Icon, title }) => (
-            <li key={title} className="flex items-center gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/10">
-                <Icon aria-hidden className="h-3.5 w-3.5 text-sky-300" />
-              </span>
-              <span className="text-sm font-medium">{title}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="border-t border-white/10 pt-5 text-xs text-navy-300">
+      <div className="relative flex flex-col gap-6">
+        <div className="flex items-center gap-6 text-xs font-medium text-blue-100/60">
+          <span className="flex items-center gap-1.5">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-success-400" />
+            Real extraction + matching engine
+          </span>
+          <span className="flex items-center gap-1.5">
+            <ScrollText aria-hidden className="h-3.5 w-3.5 text-blue-200/50" />
+            Tamper-evident audit trail
+          </span>
+        </div>
+        <p className="border-t border-white/10 pt-5 text-xs text-blue-200/50">
           {apiEnabled
             ? "Live on Cloudflare — invoices are verified by the AI agent against real purchase-order data."
-            : "Demo build for the hackathon — data is simulated and refreshed on reload."}
+            : "Demo build — data is simulated and refreshed on reload."}
         </p>
       </div>
     </aside>

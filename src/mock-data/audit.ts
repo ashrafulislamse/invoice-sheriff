@@ -8,7 +8,7 @@ export const mockAuditEvents: AuditEvent[] = [
   {
     id: "evt-20260829-1145",
     timestamp: "2026-08-29T11:45:12+08:00",
-    actor: "Jahid Hasan",
+    actor: "Ashraful Islam",
     action: "User login",
     module: "System",
     description: "Successful login via email/password (demo session).",
@@ -29,7 +29,7 @@ export const mockAuditEvents: AuditEvent[] = [
   {
     id: "evt-20260828-1622",
     timestamp: "2026-08-28T16:22:41+08:00",
-    actor: "Jahid Hasan",
+    actor: "Ashraful Islam",
     action: "Downloaded report",
     module: "Report",
     invoiceId: "INV-1022",
@@ -62,7 +62,7 @@ export const mockAuditEvents: AuditEvent[] = [
   {
     id: "evt-20260828-1610",
     timestamp: "2026-08-28T16:10:12+08:00",
-    actor: "Jahid Hasan",
+    actor: "Ashraful Islam",
     action: "Invoice uploaded",
     module: "Invoice",
     invoiceId: "INV-1023",
@@ -84,7 +84,7 @@ export const mockAuditEvents: AuditEvent[] = [
   {
     id: "evt-20260822-0805",
     timestamp: "2026-08-22T08:05:12+08:00",
-    actor: "Jahid Hasan",
+    actor: "Ashraful Islam",
     action: "Upload failed",
     module: "Invoice",
     invoiceId: "INV-1025",
@@ -128,7 +128,7 @@ export const mockAuditEvents: AuditEvent[] = [
   {
     id: "evt-20260819-1540",
     timestamp: "2026-08-19T15:40:00+08:00",
-    actor: "Jahid Hasan",
+    actor: "Ashraful Islam",
     action: "Invoice uploaded",
     module: "Invoice",
     invoiceId: "INV-1047",

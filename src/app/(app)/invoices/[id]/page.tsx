@@ -8,6 +8,7 @@ import {
   ArrowRight,
   CheckCircle2,
   CircleX,
+  Cpu,
   Download,
   FileText,
   Info,
@@ -398,11 +399,29 @@ export default function InvoiceDetailPage() {
           <div className="flex flex-col gap-4">
             <InvoiceSummaryCard invoice={invoice} />
 
-            <Card>
+            <Card className="overflow-hidden border-navy-900/50 bg-navy-950 text-white">
+              <div aria-hidden className="brass-rule absolute inset-x-0 top-0 h-px" />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-blue-600/25 blur-3xl"
+              />
               <CardHeader>
-                <CardTitle>AI Confidence</CardTitle>
+                <CardTitle className="flex items-center gap-2 text-white">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-brass-400/15 ring-1 ring-brass-400/40">
+                    <Cpu aria-hidden className="h-3.5 w-3.5 text-brass-300" />
+                  </span>
+                  Agent Verdict
+                </CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="relative flex flex-col gap-4">
+                {invoice.agentSummary ? (
+                  <blockquote className="rounded-lg border-l-2 border-brass-400 bg-white/[0.05] px-4 py-3 text-sm leading-relaxed text-blue-50">
+                    <span aria-hidden className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.14em] text-brass-300">
+                      Written by the AI agent
+                    </span>
+                    {invoice.agentSummary}
+                  </blockquote>
+                ) : null}
                 <ConfidenceScore score={invoice.confidenceScore} />
               </CardContent>
             </Card>

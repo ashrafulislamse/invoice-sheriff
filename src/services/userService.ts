@@ -62,7 +62,7 @@ export const userService = {
       status: "invited",
       joinedAt: new Date().toISOString(),
       lastActive: "—",
-      reportsTo: "Jahid Hasan",
+      reportsTo: "Ashraful Islam",
       twoFactorEnabled: false,
       lastLogin: "—",
       avatarInitials: input.name
@@ -74,7 +74,7 @@ export const userService = {
     };
     usersStore.set((prev) => [...prev, user]);
     auditService.addEvent({
-      actor: "Jahid Hasan",
+      actor: "Ashraful Islam",
       action: "User invited",
       module: "User",
       description: `New user '${user.name}' invited to ${user.team} with role ${user.role}.`,
@@ -104,7 +104,7 @@ export const userService = {
       prev.map((u) => (u.id === id ? { ...u, status: "inactive" as const } : u))
     );
     auditService.addEvent({
-      actor: "Jahid Hasan",
+      actor: "Ashraful Islam",
       action: "User deactivated",
       module: "User",
       description: `User '${user.name}' deactivated.`,
@@ -129,7 +129,7 @@ export const userService = {
     };
     teamsStore.set((prev) => [...prev, team]);
     auditService.addEvent({
-      actor: "Jahid Hasan",
+      actor: "Ashraful Islam",
       action: "Team created",
       module: "User",
       description: `Team '${name}' created.`,

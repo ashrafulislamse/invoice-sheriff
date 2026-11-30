@@ -145,6 +145,8 @@ export interface Invoice {
   processingPhase: ProcessingPhase;
   processingSteps: ProcessingStep[];
   confidenceScore: number | null;
+  /** The AI agent's written verdict (API mode). */
+  agentSummary?: string | null;
   discrepancies: Discrepancy[];
   approval: Approval;
   lineItems: LineItem[];

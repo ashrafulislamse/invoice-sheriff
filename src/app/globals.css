@@ -74,6 +74,18 @@
   --color-danger-600: #dc2626;
   --color-danger-700: #b91c1c;
 
+  /* Signature — Brass (sheriff badge accent, used sparingly:
+     AI moments, active-nav indicator, premium highlights) */
+  --color-brass-50: #fdf9ed;
+  --color-brass-100: #f9efce;
+  --color-brass-200: #f2dd9d;
+  --color-brass-300: #e9c664;
+  --color-brass-400: #dfae3c;
+  --color-brass-500: #c9962b;
+  --color-brass-600: #a87622;
+  --color-brass-700: #86591f;
+  --color-brass-800: #6d4722;
+
   /* Status — Info (purple, secondary) */
   --color-purple-50: #faf5ff;
   --color-purple-100: #f3e8ff;
@@ -93,8 +105,10 @@
   /* Typography */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    monospace;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
 
   /* Font size scale — raised so no reading text is below 14px
      (xs 12→14, sm 14→16; base and above keep Tailwind defaults) */
@@ -111,11 +125,12 @@
   --shadow-focus: 0 0 0 3px rgb(37 99 235 / 0.22),
     0 1px 2px 0 rgb(30 64 175 / 0.15);
 
-  /* Radius */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  /* Radius — tight and precise; premium finance reads crisper with
+     smaller radii than the consumer default */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
 }
 
 /* Base styles */
@@ -125,7 +140,8 @@
 
 html,
 body {
-  @apply bg-background text-foreground overflow-x-hidden;
+  @apply bg-background text-foreground;
+  overflow-x: clip;
   font-family: var(--font-sans);
 }
 
@@ -152,7 +168,8 @@ body {
 
 /* Focus visible — accessible, consistent focus ring */
 :focus-visible {
-  outline: none;
+  outline: 2px solid var(--color-blue-600);
+  outline-offset: 2px;
   box-shadow: var(--shadow-focus);
 }
 
@@ -162,6 +179,29 @@ body {
     radial-gradient(1200px 600px at 80% -10%, rgb(37 99 235 / 0.05), transparent 60%),
     radial-gradient(900px 500px at -10% 110%, rgb(20 37 63 / 0.04), transparent 55%),
     var(--color-background);
+}
+
+/* Data numerals — every amount, %, count and document ID */
+.data-num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.doc-id {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: -0.02em;
+}
+
+/* Display headings — page titles, hero words, big figures */
+.display-font {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Brass hairline — the sheriff signature, used once per view */
+.brass-rule {
+  background: linear-gradient(90deg, var(--color-brass-400), var(--color-brass-200) 60%, transparent);
 }
 
 /* Card entrance sheen — a 1px top highlight for a crisper edge */

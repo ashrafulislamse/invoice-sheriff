@@ -487,7 +487,7 @@ export const invoiceService = {
       )
     );
     auditService.addEvent({
-      actor: "Jahid Hasan",
+      actor: "Ashraful Islam",
       action: "Retry started",
       module: "Processing",
       invoiceId: invoice.id,

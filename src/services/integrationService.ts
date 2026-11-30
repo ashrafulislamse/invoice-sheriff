@@ -55,7 +55,7 @@ export const integrationService = {
       )
     );
     auditService.addEvent({
-      actor: "Jahid Hasan",
+      actor: "Ashraful Islam",
       action: "Integration connected",
       module: "Integration",
       description: `${integration.name} connected (simulated demo connection).`,
@@ -86,7 +86,7 @@ export const integrationService = {
       )
     );
     auditService.addEvent({
-      actor: "Jahid Hasan",
+      actor: "Ashraful Islam",
       action: "Integration disconnected",
       module: "Integration",
       description: `${integration.name} disconnected.`,

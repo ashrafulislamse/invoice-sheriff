@@ -56,31 +56,35 @@ export function ApprovalActions({ invoice, onActionComplete, className, compact 
   return (
     <div className={cn("flex flex-col gap-3", className)}>
       {!compact ? (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="flex flex-col gap-3">
           <Button
             variant="success"
+            size="lg"
             icon={<Check aria-hidden className="h-4 w-4" />}
             onClick={() => setPendingAction("approve")}
             disabled={disabled}
           >
-            Approve
+            Approve Invoice
           </Button>
-          <Button
-            variant="outline"
-            icon={<MessageSquareWarning aria-hidden className="h-4 w-4" />}
-            onClick={() => setRequestChangesOpen(true)}
-            disabled={disabled}
-          >
-            Request Changes
-          </Button>
-          <Button
-            variant="danger"
-            icon={<X aria-hidden className="h-4 w-4" />}
-            onClick={() => setPendingAction("reject")}
-            disabled={disabled}
-          >
-            Reject
-          </Button>
+          <div className="grid grid-cols-2 gap-3">
+            <Button
+              variant="outline"
+              icon={<MessageSquareWarning aria-hidden className="h-4 w-4" />}
+              onClick={() => setRequestChangesOpen(true)}
+              disabled={disabled}
+            >
+              Request Changes
+            </Button>
+            <Button
+              variant="outline"
+              className="text-danger-700 hover:border-danger-300 hover:bg-danger-50"
+              icon={<X aria-hidden className="h-4 w-4" />}
+              onClick={() => setPendingAction("reject")}
+              disabled={disabled}
+            >
+              Reject
+            </Button>
+          </div>
         </div>
       ) : (
         <div className="flex flex-wrap gap-2">

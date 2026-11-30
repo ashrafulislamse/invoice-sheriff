@@ -16,7 +16,7 @@ export function PageHeader({ title, subtitle, actions, className }: PageHeaderPr
       )}
     >
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight text-navy-900">{title}</h1>
+        <h1 className="display-font text-2xl font-bold tracking-tight text-navy-900">{title}</h1>
         {subtitle ? <p className="text-sm text-gray-500">{subtitle}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}

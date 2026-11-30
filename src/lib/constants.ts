@@ -6,9 +6,9 @@ export const APP_NAME = "Invoice Sheriff";
 export const APP_TAGLINE = "Autonomous Invoice Verification";
 
 export const CURRENT_USER = {
-  name: "Jahid Hasan",
+  name: "Ashraful Islam",
   initials: "JH",
-  email: "jahid.hasan@invoicesheriff.io",
+  email: "ashraful.islam@invoicesheriff.io",
   team: "Finance Team",
   role: "Finance Manager",
 } as const;

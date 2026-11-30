@@ -15,23 +15,43 @@ import { cn } from "@/lib/utils";
 
 const DEMO_FILES = [
   {
+    name: "invoice_INV1022.pdf",
+    label: "Perfect Match · auto-approve",
+    description: "2 lines match PO-5002 exactly → approved with no human touch.",
+  },
+  {
     name: "invoice_INV1023.pdf",
-    label: "Price Mismatch",
+    label: "Price Mismatch · approval",
     description: "Laptop unit price RM 500 over the PO → routed for approval.",
   },
   {
-    name: "invoice_INV1022.pdf",
-    label: "Perfect Match",
-    description: "All line items match PO-5002 → auto-approved, no review needed.",
+    name: "invoice_INV1026.pdf",
+    label: "Quantity Mismatch · approval",
+    description: "4 monitors invoiced against a 6-unit PO → quantity flag.",
+  },
+  {
+    name: "invoice_INV1027.pdf",
+    label: "Partial Match · multi-line",
+    description: "Chair OK, desk overcharged → mixed results in one invoice.",
+  },
+  {
+    name: "invoice_INV1028.pdf",
+    label: "3-Line Perfect Match",
+    description: "Paper, toner, staplers — all matched → auto-approved.",
+  },
+  {
+    name: "invoice_INV1029.pdf",
+    label: "Total Mismatch · tax diff",
+    description: "Lines match but invoice total is RM 252 over → total flag.",
   },
   {
     name: "invoice_INV1047.pdf",
-    label: "Missing PO",
+    label: "Missing PO · approval",
     description: "No purchase order on file → flagged for manual review.",
   },
   {
     name: "invoice_INV1053.pdf",
-    label: "Processing Error",
+    label: "Processing Error · retry",
     description: "Extraction fails mid-run → demonstrates the retry flow.",
   },
 ] as const;

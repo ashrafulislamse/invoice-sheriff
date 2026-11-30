@@ -436,7 +436,7 @@ function SecuritySection() {
               variant="ghost"
               onClick={() => {
                 auditService.addEvent({
-                  actor: "Jahid Hasan",
+                  actor: "Ashraful Islam",
                   action: "Sessions revoked",
                   module: "System",
                   description: "All other active sessions were signed out.",

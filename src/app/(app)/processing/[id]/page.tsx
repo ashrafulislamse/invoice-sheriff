@@ -103,27 +103,35 @@ export default function ProcessingPage() {
         subtitle={`${invoice.invoiceNumber} · ${invoice.documents[0]?.name ?? "Uploaded PDF"}`}
       />
 
-      <Card>
-        <CardContent className="flex flex-col items-center gap-4 py-10 text-center">
+      <Card className="overflow-hidden border-navy-900/50 bg-navy-950 text-white">
+        <div aria-hidden className="brass-rule absolute inset-x-0 top-0 z-10 h-px" />
+        <CardContent className="relative flex flex-col items-center gap-4 py-10 text-center">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-blue-600/25 blur-3xl"
+          />
           <div className="relative">
-            <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-blue-200/60" />
-            <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 shadow-md">
-              <ShieldCheck aria-hidden className="h-8 w-8 text-white" />
+            <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-brass-400/30" />
+            <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-b from-navy-700 to-navy-900 ring-1 ring-brass-400/40 shadow-lg shadow-brass-500/10">
+              <ShieldCheck aria-hidden className="h-8 w-8 text-brass-300" />
             </div>
           </div>
           <div className="flex flex-col gap-1">
-            <h2 className="text-lg font-semibold text-navy-900" aria-live="polite">
-              AI is verifying your invoice
+            <h2 className="display-font text-lg font-semibold text-white" aria-live="polite">
+              The agent is verifying your invoice
             </h2>
-            <p className="text-sm text-gray-500" aria-live="polite">
+            <p className="text-sm text-blue-100/70" aria-live="polite">
               {terminal && redirecting ? "Redirecting…" : statusLine}
             </p>
           </div>
-          <ProgressBar value={terminal ? 100 : progress} className="w-full max-w-xs" />
-          <p className="text-xs text-gray-400">
+          <ProgressBar
+            value={terminal ? 100 : progress}
+            className="w-full max-w-xs [&::-webkit-slider-thumb]:hidden"
+          />
+          <p className="max-w-sm text-xs leading-relaxed text-blue-100/50">
             {failedStep?.detail ??
               (apiEnabled
-                ? "The AI agent is reading the PDF, matching the purchase order and verifying every line item — usually under a minute."
+                ? "Reading the PDF, matching the purchase order and verifying every line item — usually under a minute."
                 : "This usually takes under a minute (simulated in demo mode).")}
           </p>
         </CardContent>

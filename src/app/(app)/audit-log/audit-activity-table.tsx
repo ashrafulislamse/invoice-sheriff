@@ -44,7 +44,7 @@ const ACTIVITY_SUMMARY: Record<string, string> = {
 
 /** Secondary text shown under the actor name. */
 const ACTOR_ROLE: Record<string, string> = {
-  "Jahid Hasan": "Finance Manager",
+  "Ashraful Islam": "Finance Manager",
   "Sarah Lim": "Accounts Executive",
   "Invoice Sheriff AI": "System",
 };

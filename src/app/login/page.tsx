@@ -22,7 +22,7 @@ export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
 
-  const [email, setEmail] = useState("jahid.hasan@invoicesheriff.io");
+  const [email, setEmail] = useState("ashraful.islam@invoicesheriff.io");
   const [password, setPassword] = useState(DEMO_PASSWORD);
   const [remember, setRemember] = useState(true);
   const [signingIn, setSigningIn] = useState(false);
@@ -156,7 +156,7 @@ export default function LoginPage() {
         {apiEnabled ? (
           <>
             Connected to the Invoice Sheriff API — use{" "}
-            <code className="rounded bg-gray-100 px-1 py-0.5">jahid.hasan@invoicesheriff.io</code> /{" "}
+            <code className="rounded bg-gray-100 px-1 py-0.5">ashraful.islam@invoicesheriff.io</code> /{" "}
             <code className="rounded bg-gray-100 px-1 py-0.5">Sheriff2026!</code>, or{" "}
             <Link href="/signup" className="text-blue-600 hover:underline">
               create an account
