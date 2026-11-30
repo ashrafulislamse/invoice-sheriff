@@ -8,9 +8,9 @@ including env files.
 
 | What | URL |
 |---|---|
-| Frontend (Next.js 16 on Workers/OpenNext) | https://invoice-sheriff-web.ashrafulislamse.workers.dev |
-| Backend API (FastAPI Python Worker + Fireworks GLM agent) | https://invoice-sheriff-api.ashrafulislamse.workers.dev |
-| Health check | https://invoice-sheriff-api.ashrafulislamse.workers.dev/api/health |
+| Frontend (Next.js 16 on Workers/OpenNext) | https://invoice.ashrafulislam.dev |
+| Backend API (FastAPI Python Worker + Fireworks GLM agent) | https://invoice-api.ashrafulislam.dev |
+| Health check | https://invoice-api.ashrafulislam.dev/api/health |
 
 - Cloudflare account: zingswiftofficial@gmail.com ("Founder@nexauro.io's Account"), Workers Paid
 - Sign in with: `ashraful.islam@invoicesheriff.io` / `Sheriff2026!` (or "Continue as Demo User")
@@ -57,7 +57,7 @@ deploy.cmd
 
 Frontend:
 ```bash
-echo "NEXT_PUBLIC_API_URL=https://invoice-sheriff-api.ashrafulislamse.workers.dev" > .env.local
+echo "NEXT_PUBLIC_API_URL=https://invoice-api.ashrafulislam.dev" > .env.local
 npm run deploy:worker
 ```
 
@@ -87,7 +87,7 @@ gcloud run deploy invoice-sheriff-web --source=. \
 1. **Google Sign-In (code is done, needs an OAuth client ID):**
    - Console → APIs & Services → Credentials → Create OAuth client ID → Web application
      (project `invoice-sheriff-2026`). Authorized JS origins:
-     `https://invoice-sheriff-web.ashrafulislamse.workers.dev` and `http://localhost:3000`.
+     `https://invoice.ashrafulislam.dev` and `http://localhost:3000`.
    - Worker: add `GOOGLE_CLIENT_ID` to `worker/wrangler.jsonc` vars (or a secret) and redeploy.
    - Frontend: add `NEXT_PUBLIC_GOOGLE_CLIENT_ID=<id>` to `.env.local` and redeploy.
    - The button is hidden until both are set — that's intentional.

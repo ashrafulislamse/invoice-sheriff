@@ -17,8 +17,8 @@ is behavior-identical to the Cloud Run build.
 
 ## Deploy
 
-**Live URL:** https://invoice-sheriff-api.ashrafulislamse.workers.dev
-(frontend: https://invoice-sheriff-web.ashrafulislamse.workers.dev)
+**Live URL:** https://invoice-api.ashrafulislam.dev
+(frontend: https://invoice.ashrafulislam.dev)
 
 One-time prerequisites: [Node.js](https://nodejs.org) and `npm install -g wrangler`,
 then `wrangler login`.
@@ -95,7 +95,7 @@ The seed runs automatically on the first request (demo account + the four demo
 invoice journeys). Verify with:
 
 ```bash
-curl https://invoice-sheriff-api.<your-subdomain>.workers.dev/api/health
+curl https://invoice-api.ashrafulislam.dev/api/health
 # -> {"status":"ok","mode":{"d1":true,"gemini":true,"agentActive":true,...}}
 ```
 
