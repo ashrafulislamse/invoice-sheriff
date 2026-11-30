@@ -85,16 +85,15 @@ A legacy Cloud Run build (ADK + Gemini + Firestore) is kept under
 
 ## Verify the live API
 
-A 33-check end-to-end smoke suite exercises health, auth, seeded data, four
-upload journeys, approvals, audit trail, retry and sessions:
+A 34-check end-to-end smoke suite exercises health, auth, seeded data, four
+upload journeys, approvals, audit trail, retry and sessions. It is
+idempotent — safe to re-run against the same live database:
 
 ```bash
 bash scripts/smoke-test.sh https://invoice-sheriff-api.ashrafulislamse.workers.dev
 ```
 
-Latest run against the live API: **32 passed, 1 failed** — the single failure
-is the duplicate-signup check (the test account already exists on the
-long-lived demo database, which the API correctly rejects).
+Latest run against the live API: **34 passed, 0 failed**.
 
 ## Run locally
 

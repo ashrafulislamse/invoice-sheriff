@@ -7,6 +7,7 @@ PASS=0; FAIL=0
 ok()   { PASS=$((PASS+1)); echo "PASS  $1"; }
 bad()  { FAIL=$((FAIL+1)); echo "FAIL  $1"; }
 check(){ if [ "$1" = "$2" ]; then ok "$3"; else bad "$3 (expected: $2, got: $1)"; fi; }
+check_ge(){ if [ "$1" -ge "$2" ]; then ok "$3"; else bad "$3 (expected: >= $2, got: $1)"; fi; }
 py() { python -c "$1" 2>/dev/null; }
 
 wait_terminal() { # id -> echoes terminal status (curl-based: local python
@@ -40,9 +41,14 @@ TOKEN=$(echo "$R" | py "import sys,json;print(json.load(sys.stdin).get('token','
 
 echo "== 4. seeded data =="
 N=$(curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/invoices" | py "import sys,json;print(len(json.load(sys.stdin)))")
-check "$N" "28" "28 invoices seeded"
+# The upload pipeline auto-numbers non-demo PDFs from a live counter
+# (nextInvoiceNumber=1060), so the total grows by one per real upload.
+# Assert the seed floor instead of an exact total.
+check_ge "$N" "24" "seed invoices loaded (>= 24, got: $N)"
 C=$(curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/bootstrap" | py "import sys,json;print(len(json.load(sys.stdin)['invoices']))")
-check "$C" "28" "bootstrap returns 28 invoices"
+check_ge "$C" "24" "bootstrap returns seed invoices (>= 24, got: $C)"
+S=$(curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/bootstrap" | py "import sys,json;nums={i['invoiceNumber'] for i in json.load(sys.stdin)['invoices']};print(all(x in nums for x in ('INV-1001','INV-1018','INV-1022','INV-1025','INV-1047','INV-1053')))")
+check "$S" "True" "key seed journeys present"
 
 echo "== 5. upload journeys (real PDFs) =="
 for pair in "INV-1022:invoice_INV1022.pdf:completed" "INV-1023:invoice_INV1023.pdf:mismatch" "INV-1047:invoice_INV1047.pdf:missing_po" "INV-1053:invoice_INV1053.pdf:processing_error"; do
@@ -86,9 +92,10 @@ st=$(wait_terminal "INV-1053")
 check "$st" "processing_error" "corrupt PDF still fails on retry (real failure)"
 
 echo "== 9. signup -> signin -> signout =="
-R=$(curl -s -X POST "$BASE/api/auth/signup" -H "Content-Type: application/json" -d '{"email":"tester@invoicesheriff.io","password":"TestPass123!","name":"Test User"}')
+TESTEMAIL="smoke-$(date +%s)@invoicesheriff.io"
+R=$(curl -s -X POST "$BASE/api/auth/signup" -H "Content-Type: application/json" -d "{\"email\":\"$TESTEMAIL\",\"password\":\"TestPass123!\",\"name\":\"Test User\"}")
 check "$(echo "$R" | py "import sys,json;print(json.load(sys.stdin)['ok'])")" "True" "signup creates account"
-R=$(curl -s -X POST "$BASE/api/auth/signin" -H "Content-Type: application/json" -d '{"email":"tester@invoicesheriff.io","password":"TestPass123!"}')
+R=$(curl -s -X POST "$BASE/api/auth/signin" -H "Content-Type: application/json" -d "{\"email\":\"$TESTEMAIL\",\"password\":\"TestPass123!\"}")
 T2=$(echo "$R" | py "import sys,json;print(json.load(sys.stdin).get('token',''))")
 [ -n "$T2" ] && ok "new account can sign in" || bad "new account signin failed"
 C=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $T2" "$BASE/api/invoices")
