@@ -9,7 +9,7 @@ import { useToast } from "@/components/ui/toast";
 export function AuthFooter() {
   const { toast } = useToast();
   return (
-    <p className="flex items-center justify-center gap-3 text-xs text-gray-400">
+    <p className="flex items-center justify-center gap-3 text-xs text-gray-500">
       <button
         type="button"
         className="rounded hover:text-gray-600 hover:underline"

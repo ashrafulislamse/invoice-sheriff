@@ -207,3 +207,193 @@ body {
   letter-spacing: -0.02em;
 }
 
+/* ─── Auth suite motion & focus tokens (auth redesign) ─────────────── */
+
+@theme {
+  /* Unified focus rings — brass/danger, both ≥3:1 against white (WCAG 1.4.11) */
+  --shadow-focus-ring: 0 0 0 2px var(--color-brass-600);
+  --shadow-focus-ring-danger: 0 0 0 2px var(--color-danger-600);
+}
+
+:root {
+  --dur-fast: 120ms;
+  --dur-press: 100ms;
+  --dur-reveal: 300ms;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Staggered page reveal — panel first, then the form column.
+   Opacity + transform only; disabled entirely under reduced motion. */
+@keyframes auth-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.auth-reveal {
+  animation: auth-reveal var(--dur-reveal) var(--ease-out-soft) both;
+}
+.auth-reveal-1 {
+  animation-delay: 60ms;
+}
+.auth-reveal-2 {
+  animation-delay: 120ms;
+}
+
+/* Agent trace card — one 6-second story: the highlight sweeps across the
+   steps, each check lands as its step completes, the finished trace holds,
+   then everything fades and the loop restarts. The highlight lives on a
+   ::before overlay so the animation touches opacity only. */
+.trace-row {
+  position: relative;
+}
+.trace-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(233 198 100 / 0.09);
+  opacity: 0;
+}
+.trace-row-1::before {
+  animation: trace-glow-1 6s linear infinite;
+}
+.trace-row-2::before {
+  animation: trace-glow-2 6s linear infinite;
+}
+.trace-row-3::before {
+  animation: trace-glow-3 6s linear infinite;
+}
+.trace-check-1 {
+  animation: trace-check-1 6s linear infinite;
+}
+.trace-check-2 {
+  animation: trace-check-2 6s linear infinite;
+}
+.trace-check-3 {
+  animation: trace-check-3 6s linear infinite;
+}
+
+@keyframes trace-glow-1 {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  26% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes trace-glow-2 {
+  0%,
+  28% {
+    opacity: 0;
+  }
+  32%,
+  54% {
+    opacity: 1;
+  }
+  58%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes trace-glow-3 {
+  0%,
+  56% {
+    opacity: 0;
+  }
+  60%,
+  82% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes trace-check-1 {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  32% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  94% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes trace-check-2 {
+  0%,
+  56% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  94% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes trace-check-3 {
+  0%,
+  84% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  94% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* Reduced motion: the trace card freezes on its final frame — every step
+   checked — and the page reveal drops to a plain render. */
+@media (prefers-reduced-motion: reduce) {
+  .auth-reveal {
+    animation: none;
+  }
+  .trace-row::before,
+  .trace-check-1,
+  .trace-check-2,
+  .trace-check-3 {
+    animation: none;
+  }
+  .trace-check-1,
+  .trace-check-2,
+  .trace-check-3 {
+    opacity: 1;
+    transform: none;
+  }
+}
+

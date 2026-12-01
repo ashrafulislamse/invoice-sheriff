@@ -56,7 +56,10 @@ worker/__pycache__/
 
 # local test artifacts
 gui-test-screenshots/
+gui-test-screensshots/
 invoice_sheriff_17_screens/
+.vps-work/
+nul
 
 # vercel
 .vercel

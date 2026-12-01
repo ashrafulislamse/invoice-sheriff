@@ -2,14 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, CircleAlert, MailCheck } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { AuthErrorBanner } from "@/components/auth/auth-error-banner";
+import { AuthHeader } from "@/components/auth/auth-header";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { AuthSuccessCard } from "@/components/auth/auth-success-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authService } from "@/services/authService";
+import { isEmailValid } from "@/lib/validation";
 import { apiEnabled } from "@/lib/api";
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -18,7 +20,7 @@ export default function ForgotPasswordPage() {
   const [resetSent, setResetSent] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const emailValid = EMAIL_PATTERN.test(email);
+  const emailValid = isEmailValid(email);
 
   const sendResetLink = async () => {
     setAttempted(true);
@@ -37,22 +39,28 @@ export default function ForgotPasswordPage() {
   if (resetSent) {
     return (
       <AuthShell>
-        <div className="flex flex-col items-center gap-4 rounded-xl border border-gray-200 bg-white p-8 text-center shadow-card">
-          <MailCheck aria-hidden className="h-10 w-10 text-success-600" />
-          <h1 className="display-font text-xl font-bold tracking-tight text-navy-900">Reset link sent</h1>
-          <p className="text-sm text-gray-500">
-            If an account exists for this email, a password reset link has been sent. Check your
-            inbox and follow the instructions to choose a new password.
-          </p>
-          <p className="text-xs text-gray-400">
-            {apiEnabled
-              ? "Email delivery is not configured in this deployment — no message was sent."
-              : "Demo build — no email was actually sent and the reset link is not real."}
-          </p>
+        <AuthSuccessCard
+          icon={null}
+          title="Reset link sent"
+          description={
+            apiEnabled ? (
+              <>
+                If an account exists for this email, a password reset link is on its
+                way. Check your inbox and follow the instructions to choose a new
+                password.
+              </>
+            ) : (
+              <>
+                In this demo build no email is actually sent and the reset link is
+                not real — the flow ends here.
+              </>
+            )
+          }
+        >
           <Link href="/login" className="w-full">
-            <Button className="w-full">Back to Sign In</Button>
+            <Button className="w-full">Back to sign in</Button>
           </Link>
-        </div>
+        </AuthSuccessCard>
       </AuthShell>
     );
   }
@@ -64,15 +72,13 @@ export default function ForgotPasswordPage() {
         className="flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-navy-900"
       >
         <ArrowLeft aria-hidden className="h-3.5 w-3.5" />
-        Back to Sign In
+        Back to sign in
       </Link>
 
-      <div className="flex flex-col gap-2">
-        <h1 className="display-font text-2xl font-bold tracking-tight text-navy-900">Forgot your password?</h1>
-        <p className="text-sm text-gray-500">
-          No worries. Enter your email and we&apos;ll send you a link to reset your password.
-        </p>
-      </div>
+      <AuthHeader
+        title="Forgot your password?"
+        subtitle="No worries. Enter your email and we'll send you a link to reset your password."
+      />
 
       <form
         className="flex flex-col gap-4"
@@ -83,31 +89,26 @@ export default function ForgotPasswordPage() {
         }}
       >
         <Input
-          label="Email Address"
+          label="Email"
           type="email"
+          inputMode="email"
           autoComplete="email"
-          placeholder="name@company.com"
+          autoCapitalize="none"
+          spellCheck={false}
+          placeholder="you@company.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           error={attempted && !emailValid ? "Enter a valid email address." : undefined}
         />
 
-        {serverError ? (
-          <p
-            role="alert"
-            className="flex items-center gap-2 rounded-lg border border-danger-200 bg-danger-50 px-3 py-2 text-xs font-medium text-danger-700"
-          >
-            <CircleAlert aria-hidden className="h-4 w-4 shrink-0" />
-            {serverError}
-          </p>
-        ) : null}
+        {serverError ? <AuthErrorBanner>{serverError}</AuthErrorBanner> : null}
 
         <Button type="submit" size="lg" className="w-full" loading={sending} disabled={sending}>
-          {sending ? "Sending reset link..." : "Send Reset Link"}
+          {sending ? "Sending reset link…" : "Send reset link"}
         </Button>
       </form>
 
-      <p className="text-center text-xs leading-relaxed text-gray-400">
+      <p className="text-center text-xs leading-relaxed text-gray-500">
         Need help? Ask your workspace administrator, or continue as a demo user from the
         sign-in page.
       </p>

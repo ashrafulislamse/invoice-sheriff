@@ -1,76 +1,151 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CircleAlert, Sparkles } from "lucide-react";
+import { ArrowRight, PlayCircle } from "lucide-react";
+import { AuthErrorBanner } from "@/components/auth/auth-error-banner";
 import { AuthFooter } from "@/components/auth/auth-footer";
+import { AuthGoogleDivider } from "@/components/auth/auth-google-divider";
+import { AuthHeader } from "@/components/auth/auth-header";
 import { AuthShell } from "@/components/auth/auth-shell";
-import { GoogleSignIn, googleSignInEnabled } from "@/components/auth/google-sign-in";
 import { PasswordInput } from "@/components/auth/password-input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/toast";
 import { authService } from "@/services/authService";
+import { isEmailValid } from "@/lib/validation";
 import { apiEnabled } from "@/lib/api";
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const DEMO_PASSWORD = apiEnabled ? "Sheriff2026!" : "demo-password";
 
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
 
   const [email, setEmail] = useState("ashraful.islam@invoicesheriff.io");
-  const [password, setPassword] = useState(DEMO_PASSWORD);
+  const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
   const [signingIn, setSigningIn] = useState(false);
   const [enteringDemo, setEnteringDemo] = useState(false);
+  const [showSpinner, setShowSpinner] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-  const emailValid = EMAIL_PATTERN.test(email);
+  const emailValid = isEmailValid(email);
   const passwordValid = password.length >= 8;
   const canSubmit = emailValid && passwordValid;
+  const showFieldErrors = submitted && touched;
+
+  /**
+   * Vercel response-time pattern: the spinner appears only if the request is
+   * still pending after 150ms (fast responses swap labels with no flash),
+   * and once shown it stays up for at least 400ms so it never flickers.
+   */
+  const withSpinnerTiming = async (run: () => Promise<void>) => {
+    let spinnerShown = false;
+    const showTimer = setTimeout(() => {
+      setShowSpinner(true);
+      spinnerShown = true;
+    }, 150);
+    const startedAt = Date.now();
+    try {
+      await run();
+    } finally {
+      clearTimeout(showTimer);
+      const elapsed = Date.now() - startedAt;
+      if (spinnerShown) {
+        const wait = Math.max(0, 400 - elapsed);
+        setTimeout(() => setShowSpinner(false), wait);
+      } else {
+        setShowSpinner(false);
+      }
+    }
+  };
 
   const signIn = async () => {
     setTouched(true);
+    setSubmitted(true);
     setAuthError(null);
-    if (!canSubmit) return;
-    setSigningIn(true);
-    const result = await authService.signIn(email, password, remember);
-    setSigningIn(false);
-    if (result.ok) {
-      toast({
-        variant: "success",
-        title: "Welcome back",
-        description: apiEnabled
-          ? "Signed in to Invoice Sheriff."
-          : "Demo session started — any credentials work in this build.",
-      });
-      router.push("/dashboard");
-    } else {
-      setAuthError(result.error);
+    if (!canSubmit) {
+      (emailValid ? passwordRef : emailRef).current?.focus();
+      return;
     }
+    setSigningIn(true);
+    await withSpinnerTiming(async () => {
+      const result = await authService.signIn(email, password, remember);
+      if (result.ok) {
+        toast({
+          variant: "success",
+          title: "Welcome back",
+          description: apiEnabled
+            ? "Signed in to Invoice Sheriff."
+            : "Demo session started — any credentials work in this build.",
+        });
+        router.push("/dashboard");
+      } else {
+        setAuthError(result.error);
+        setSigningIn(false);
+        if (!emailValid) emailRef.current?.focus();
+        else if (!passwordValid) passwordRef.current?.focus();
+      }
+    });
   };
 
   const continueAsDemo = async () => {
     setEnteringDemo(true);
-    await authService.continueAsDemo();
+    setAuthError(null);
+    const result = await authService.continueAsDemo();
+    if (result.ok) {
+      router.push("/dashboard");
+      return;
+    }
     setEnteringDemo(false);
-    router.push("/dashboard");
+    setAuthError(result.error ?? "Could not start the demo session. Please try again.");
+  };
+
+  const onEmailKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      if (!canSubmit) passwordRef.current?.focus();
+      else void signIn();
+    }
   };
 
   return (
     <AuthShell>
-      <div className="flex flex-col gap-2">
-        <h1 className="display-font text-2xl font-bold tracking-tight text-navy-900">Welcome Back!</h1>
-        <p className="text-sm text-gray-500">Sign in to continue to Invoice Sheriff</p>
+      <div className="auth-reveal flex flex-col gap-2">
+        <AuthHeader title="Welcome back" subtitle="Sign in to continue to Invoice Sheriff" />
+      </div>
+
+      <Button
+        variant="secondary"
+        size="lg"
+        className="auth-reveal auth-reveal-1 h-auto w-full flex-col items-start gap-1 whitespace-normal border border-brass-500/40 bg-brass-50 py-3 text-left text-navy-900 hover:border-brass-500/70 hover:bg-brass-100 active:bg-brass-100 disabled:border-gray-200 disabled:bg-gray-50 disabled:text-navy-300"
+        loading={enteringDemo}
+        disabled={enteringDemo}
+        onClick={() => void continueAsDemo()}
+      >
+        <span className="flex w-full items-center gap-2">
+          <PlayCircle aria-hidden className="h-4.5 w-4.5 text-brass-600" />
+          Step into the live demo
+          {enteringDemo ? null : <ArrowRight aria-hidden className="ml-auto h-4 w-4 shrink-0" />}
+        </span>
+        <span className="pl-7 text-xs font-normal leading-snug text-gray-600">
+          Opens a pre-seeded workspace — invoices mid-verification. Nothing you do is saved.
+        </span>
+      </Button>
+
+      <div role="separator" className="flex items-center gap-3">
+        <span aria-hidden className="h-px flex-1 bg-gray-200" />
+        <span className="text-xs text-gray-500">or sign in</span>
+        <span aria-hidden className="h-px flex-1 bg-gray-200" />
       </div>
 
       <form
-        className="flex flex-col gap-4"
+        className="auth-reveal auth-reveal-2 flex flex-col gap-4"
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
@@ -78,98 +153,77 @@ export default function LoginPage() {
         }}
       >
         <Input
+          ref={emailRef}
           label="Email"
           type="email"
-          autoComplete="email"
+          inputMode="email"
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          autoFocus
+          placeholder="you@company.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          error={touched && !emailValid ? "Enter a valid email address." : undefined}
+          onBlur={() => setTouched(true)}
+          onKeyDown={onEmailKeyDown}
+          error={showFieldErrors && !emailValid ? "Enter a valid email address." : undefined}
         />
-        <PasswordInput
-          label="Password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          error={touched && !passwordValid ? "At least 8 characters." : undefined}
-        />
-        <div className="flex items-center justify-between">
-          <Checkbox
-            label="Remember me"
-            checked={remember}
-            onChange={(e) => setRemember(e.target.checked)}
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center justify-between">
+            <label htmlFor="password" className="text-sm font-medium text-gray-700">
+              Password
+            </label>
+            <a
+              href="/forgot-password"
+              tabIndex={-1}
+              className="text-xs font-medium text-navy-800 underline-offset-2 hover:text-navy-600 hover:underline focus:outline-none"
+            >
+              Forgot password?
+            </a>
+          </div>
+          <PasswordInput
+            ref={passwordRef}
+            id="password"
+            autoComplete="current-password"
+            aria-describedby={authError ? "login-auth-error" : undefined}
+            placeholder="Your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            onBlur={() => setTouched(true)}
+            error={showFieldErrors && !passwordValid ? "At least 8 characters." : undefined}
           />
-          <Link
-            href="/forgot-password"
-            className="text-xs font-medium text-navy-800 hover:text-navy-600 hover:underline"
-          >
-            Forgot password?
-          </Link>
         </div>
+        <Checkbox
+          label="Remember me"
+          checked={remember}
+          onChange={(e) => setRemember(e.target.checked)}
+        />
 
         {authError ? (
-          <p
-            role="alert"
-            className="flex items-center gap-2 rounded-lg border border-danger-200 bg-danger-50 px-3 py-2 text-xs font-medium text-danger-700"
-          >
-            <CircleAlert aria-hidden className="h-4 w-4 shrink-0" />
-            {authError}
-          </p>
+          <div id="login-auth-error">
+            <AuthErrorBanner>{authError}</AuthErrorBanner>
+          </div>
         ) : null}
 
-        <Button type="submit" size="lg" className="w-full" loading={signingIn} disabled={signingIn}>
-          {signingIn ? "Signing in..." : "Sign In"}
+        <Button
+          type="submit"
+          size="lg"
+          className="w-full"
+          disabled={!canSubmit && !signingIn}
+          aria-disabled={!canSubmit}
+          loading={signingIn}
+        >
+          {signingIn && showSpinner ? "Signing in…" : "Sign in"}
         </Button>
       </form>
 
-      <Button
-        variant="outline"
-        size="lg"
-        className="w-full"
-        loading={enteringDemo}
-        icon={<Sparkles aria-hidden className="h-4 w-4" />}
-        onClick={() => void continueAsDemo()}
-      >
-        {enteringDemo ? "Entering Demo..." : "Continue as Demo User"}
-      </Button>
-
-      {googleSignInEnabled ? (
-        <>
-          <div className="flex items-center gap-3">
-            <span className="h-px flex-1 bg-gray-200" />
-            <span className="text-xs font-medium uppercase tracking-wider text-gray-400">
-              or continue with
-            </span>
-            <span className="h-px flex-1 bg-gray-200" />
-          </div>
-          <GoogleSignIn />
-        </>
-      ) : null}
+      <AuthGoogleDivider />
 
       <p className="text-center text-sm text-gray-500">
-        Don&apos;t have an account?{" "}
+        New to Invoice Sheriff?{" "}
         <Link href="/signup" className="font-medium text-navy-800 hover:text-navy-600 hover:underline">
-          Sign up
+          Create an account
         </Link>
-      </p>
-
-      <p className="text-center text-xs leading-relaxed text-gray-400">
-        {apiEnabled ? (
-          <>
-            Connected to the Invoice Sheriff API — use{" "}
-            <code className="rounded bg-gray-100 px-1 py-0.5">ashraful.islam@invoicesheriff.io</code> /{" "}
-            <code className="rounded bg-gray-100 px-1 py-0.5">Sheriff2026!</code>, or{" "}
-            <Link href="/signup" className="font-medium text-navy-800 hover:underline">
-              create an account
-            </Link>
-            .
-          </>
-        ) : (
-          <>
-            Demo build — any email and password (8+ characters) signs you in.
-            Use the password <code className="rounded bg-gray-100 px-1 py-0.5">invalid-password</code> to
-            see the sign-in error state.
-          </>
-        )}
       </p>
 
       <AuthFooter />

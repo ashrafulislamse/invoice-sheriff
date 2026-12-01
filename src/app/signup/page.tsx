@@ -3,19 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CircleAlert, CircleCheck } from "lucide-react";
+import { CircleCheck } from "lucide-react";
+import { AuthErrorBanner } from "@/components/auth/auth-error-banner";
 import { AuthFooter } from "@/components/auth/auth-footer";
+import { AuthGoogleDivider } from "@/components/auth/auth-google-divider";
+import { AuthHeader } from "@/components/auth/auth-header";
 import { AuthShell } from "@/components/auth/auth-shell";
-import { GoogleSignIn, googleSignInEnabled } from "@/components/auth/google-sign-in";
+import { AuthSuccessCard } from "@/components/auth/auth-success-card";
 import { PasswordInput } from "@/components/auth/password-input";
 import { PasswordStrength } from "@/components/auth/password-strength";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { authService } from "@/services/authService";
+import { isEmailValid } from "@/lib/validation";
 import { apiEnabled } from "@/lib/api";
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -31,7 +33,7 @@ export default function SignUpPage() {
   const [created, setCreated] = useState(false);
 
   const nameValid = name.trim().length >= 2;
-  const emailValid = EMAIL_PATTERN.test(email);
+  const emailValid = isEmailValid(email);
   const passwordValid = password.length >= 8;
   const confirmValid = confirm.length > 0 && confirm === password;
   const termsValid = acceptedTerms;
@@ -54,37 +56,37 @@ export default function SignUpPage() {
   if (created) {
     return (
       <AuthShell>
-        <div className="flex flex-col items-center gap-4 rounded-xl border border-gray-200 bg-white p-8 text-center shadow-card">
-          <CircleCheck aria-hidden className="h-10 w-10 text-success-600" />
-          <h1 className="display-font text-xl font-bold tracking-tight text-navy-900">
-            Account created successfully.
-          </h1>
-          <p className="text-sm text-gray-500">
-            Your Invoice Sheriff account is ready.{" "}
-            {apiEnabled
-              ? "Sign in to continue."
-              : "Sign in to continue — the demo build does not persist new accounts after a page reload."}
-          </p>
+        <AuthSuccessCard
+          icon={<CircleCheck aria-hidden className="h-10 w-10 text-success-600" />}
+          title="Account created"
+          description={
+            <>
+              Your Invoice Sheriff account is ready.{" "}
+              {apiEnabled
+                ? "Sign in to continue."
+                : "Sign in to continue — the demo build does not persist new accounts after a page reload."}
+            </>
+          }
+          note={
+            <>
+              Already signed in elsewhere?{" "}
+              <Link href="/dashboard" className="font-medium text-navy-800 hover:underline">
+                Go to dashboard
+              </Link>
+            </>
+          }
+        >
           <Button className="w-full" onClick={() => router.push("/login")}>
-            Continue to Sign In
+            Continue to sign in
           </Button>
-          <p className="text-xs text-gray-400">
-            Already signed in elsewhere?{" "}
-            <Link href="/dashboard" className="font-medium text-navy-800 hover:underline">
-              Go to Dashboard
-            </Link>
-          </p>
-        </div>
+        </AuthSuccessCard>
       </AuthShell>
     );
   }
 
   return (
     <AuthShell>
-      <div className="flex flex-col gap-2">
-        <h1 className="display-font text-2xl font-bold tracking-tight text-navy-900">Create your account</h1>
-        <p className="text-sm text-gray-500">Get started with Invoice Sheriff</p>
-      </div>
+      <AuthHeader title="Create your account" subtitle="Get started with Invoice Sheriff" />
 
       <form
         className="flex flex-col gap-4"
@@ -95,7 +97,7 @@ export default function SignUpPage() {
         }}
       >
         <Input
-          label="Full Name"
+          label="Full name"
           autoComplete="name"
           placeholder="e.g. Aisyah Rahman"
           value={name}
@@ -103,10 +105,13 @@ export default function SignUpPage() {
           error={submitAttempted && !nameValid ? "Enter your full name." : undefined}
         />
         <Input
-          label="Email Address"
+          label="Email"
           type="email"
+          inputMode="email"
           autoComplete="email"
-          placeholder="name@company.com"
+          autoCapitalize="none"
+          spellCheck={false}
+          placeholder="you@company.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           error={submitAttempted && !emailValid ? "Enter a valid email address." : undefined}
@@ -122,7 +127,7 @@ export default function SignUpPage() {
           <PasswordStrength password={password} />
         </div>
         <PasswordInput
-          label="Confirm Password"
+          label="Confirm password"
           autoComplete="new-password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
@@ -147,33 +152,14 @@ export default function SignUpPage() {
           ) : null}
         </div>
 
-        {serverError ? (
-          <p
-            role="alert"
-            className="flex items-center gap-2 rounded-lg border border-danger-200 bg-danger-50 px-3 py-2 text-xs font-medium text-danger-700"
-          >
-            <CircleAlert aria-hidden className="h-4 w-4 shrink-0" />
-            {serverError}
-          </p>
-        ) : null}
+        {serverError ? <AuthErrorBanner>{serverError}</AuthErrorBanner> : null}
 
         <Button type="submit" size="lg" className="w-full" loading={creating} disabled={creating}>
-          {creating ? "Creating account..." : "Create Account"}
+          {creating ? "Creating account…" : "Create account"}
         </Button>
       </form>
 
-      {googleSignInEnabled ? (
-        <>
-          <div className="flex items-center gap-3">
-            <span className="h-px flex-1 bg-gray-200" />
-            <span className="text-xs font-medium uppercase tracking-wider text-gray-400">
-              or continue with
-            </span>
-            <span className="h-px flex-1 bg-gray-200" />
-          </div>
-          <GoogleSignIn />
-        </>
-      ) : null}
+      <AuthGoogleDivider />
 
       <p className="text-center text-sm text-gray-500">
         Already have an account?{" "}

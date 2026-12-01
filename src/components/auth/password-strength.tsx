@@ -23,7 +23,7 @@ export function PasswordStrength({ password }: { password: string }) {
               aria-hidden
               className={cn("h-3 w-3", satisfied ? "text-success-600" : "text-gray-300")}
             />
-            <span className={satisfied ? "text-gray-600" : "text-gray-400"}>{label}</span>
+            <span className={satisfied ? "text-gray-700" : "text-gray-500"}>{label}</span>
           </li>
         );
       })}
