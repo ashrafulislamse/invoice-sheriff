@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   title: "Invoice Sheriff",
   description: "Autonomous Invoice Verification",
   icons: {
-    icon: "/favicon.ico",
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "any" }],
   },
 };
 

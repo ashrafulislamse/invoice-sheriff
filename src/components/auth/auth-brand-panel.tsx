@@ -1,6 +1,7 @@
 "use client";
 
-import { BadgeCheck, FileSearch, ScrollText } from "lucide-react";
+import { BadgeCheck, ScrollText } from "lucide-react";
+import { SheriffMark } from "@/components/layout/logo";
 import { APP_NAME } from "@/lib/constants";
 import { apiEnabled } from "@/lib/api";
 
@@ -15,9 +16,7 @@ export function AuthBrandPanel() {
     <aside className="relative hidden w-[54%] flex-col justify-between overflow-hidden bg-navy-950 p-10 text-white lg:flex xl:p-14">
       <div className="auth-reveal relative flex flex-col gap-12">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 ring-1 ring-brass-400/40">
-            <FileSearch aria-hidden className="h-5 w-5 text-brass-300" />
-          </span>
+          <SheriffMark className="h-10 w-10 rounded-xl" />
           <div className="flex flex-col">
             <span className="display-font text-lg font-bold tracking-tight">{APP_NAME}</span>
             <span className="text-xs text-white/60">Autonomous Invoice Verification</span>
@@ -35,7 +34,7 @@ export function AuthBrandPanel() {
           </p>
 
           {/* Live agent trace — what the product actually does */}
-          <div className="w-80 max-w-full rounded-xl border border-white/10 bg-white/6 p-4 shadow-raised">
+          <div className="w-80 max-w-full rounded-xl border border-white/10 bg-navy-900/60 p-4 shadow-raised">
             <div className="flex items-center justify-between">
               <span className="doc-id text-white/80">INV-1022.pdf</span>
               <span className="trace-check-3 rounded-full bg-success-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-success-500 ring-1 ring-success-500/30">

@@ -244,19 +244,19 @@ body {
   animation-delay: 120ms;
 }
 
-/* Agent trace card — one 6-second story: the highlight sweeps across the
-   steps, each check lands as its step completes, the finished trace holds,
-   then everything fades and the loop restarts. The highlight lives on a
-   ::before overlay so the animation touches opacity only. */
+/* Agent trace card — one 6-second story: a subtle highlight sweeps across
+   the steps, each check lands as its step completes, the finished trace
+   holds, then everything fades and the loop restarts. The highlight lives
+   on a ::before overlay so the animation touches opacity only. */
 .trace-row {
   position: relative;
 }
 .trace-row::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: rgb(233 198 100 / 0.09);
+  inset: -2px -4px;
+  border-radius: 6px;
+  background: rgb(233 198 100 / 0.07);
   opacity: 0;
 }
 .trace-row-1::before {

@@ -123,17 +123,24 @@ export default function LoginPage() {
       <Button
         variant="secondary"
         size="lg"
-        className="auth-reveal auth-reveal-1 h-auto w-full flex-col items-start gap-1 whitespace-normal border border-brass-500/40 bg-brass-50 py-3 text-left text-navy-900 hover:border-brass-500/70 hover:bg-brass-100 active:bg-brass-100 disabled:border-gray-200 disabled:bg-gray-50 disabled:text-navy-300"
+        className="group auth-reveal auth-reveal-1 h-auto w-full flex-col items-start gap-1 whitespace-normal border border-brass-500/50 bg-brass-50 py-3 pl-4 pr-3 text-left text-navy-900 shadow-xs hover:border-brass-500 hover:bg-brass-100 active:bg-brass-200/60 disabled:border-gray-200 disabled:bg-gray-50 disabled:text-navy-300"
         loading={enteringDemo}
         disabled={enteringDemo}
         onClick={() => void continueAsDemo()}
       >
-        <span className="flex w-full items-center gap-2">
-          <PlayCircle aria-hidden className="h-4.5 w-4.5 text-brass-600" />
-          Step into the live demo
-          {enteringDemo ? null : <ArrowRight aria-hidden className="ml-auto h-4 w-4 shrink-0" />}
+        <span className="flex w-full items-center gap-2.5">
+          <PlayCircle aria-hidden className="h-5 w-5 text-brass-600" />
+          <span className="text-base font-semibold">Step into the live demo</span>
+          {enteringDemo ? (
+            <ArrowRight aria-hidden className="ml-auto h-4 w-4 shrink-0" />
+          ) : (
+            <ArrowRight
+              aria-hidden
+              className="ml-auto h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+            />
+          )}
         </span>
-        <span className="pl-7 text-xs font-normal leading-snug text-gray-600">
+        <span className="pl-7.5 text-xs font-normal leading-snug text-gray-600">
           Opens a pre-seeded workspace — invoices mid-verification. Nothing you do is saved.
         </span>
       </Button>

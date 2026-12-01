@@ -32,7 +32,7 @@ const VARIANT_STYLES: Record<ToastVariant, { icon: typeof CheckCircle2; iconClas
   success: { icon: CheckCircle2, iconClass: "text-success-600" },
   error: { icon: XCircle, iconClass: "text-danger-600" },
   warning: { icon: TriangleAlert, iconClass: "text-warning-600" },
-  info: { icon: Info, iconClass: "text-blue-600" },
+  info: { icon: Info, iconClass: "text-navy-600" },
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {

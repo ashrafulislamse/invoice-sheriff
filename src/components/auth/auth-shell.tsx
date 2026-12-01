@@ -1,7 +1,7 @@
 "use client";
 
-import { FileSearch } from "lucide-react";
 import { AuthBrandPanel } from "./auth-brand-panel";
+import { SheriffMark } from "@/components/layout/logo";
 import { APP_NAME } from "@/lib/constants";
 
 /**
@@ -18,9 +18,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         <div className="flex w-full max-w-100 flex-col gap-6 lg:gap-7">
           <div className="auth-reveal flex flex-col gap-4 lg:hidden">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900">
-                <FileSearch aria-hidden className="h-4.5 w-4.5 text-brass-300" />
-              </span>
+              <SheriffMark className="h-9 w-9" />
               <span className="display-font text-base font-bold tracking-tight text-navy-900">
                 {APP_NAME}
               </span>
