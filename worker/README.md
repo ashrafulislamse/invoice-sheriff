@@ -18,7 +18,7 @@ is behavior-identical to the Cloud Run build.
 ## Deploy
 
 **Live URL:** https://invoice-api.ashrafulislam.dev
-(frontend: https://invoice.ashrafulislam.dev)
+(frontend: https://invoiceagent.ashrafulislam.dev)
 
 One-time prerequisites: [Node.js](https://nodejs.org) and `npm install -g wrangler`,
 then `wrangler login`.

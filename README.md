@@ -1,4 +1,4 @@
-# Invoice Sheriff
+# InvoiceAgent
 
 **Autonomous AI invoice verification for finance teams.**
 
@@ -13,7 +13,7 @@ never be auto-approved.
 
 | | |
 | --- | --- |
-| **App** | [invoice.ashrafulislam.dev](https://invoice.ashrafulislam.dev) |
+| **App** | [invoiceagent.ashrafulislam.dev](https://invoiceagent.ashrafulislam.dev) |
 | **API health** | [invoice-api.ashrafulislam.dev/api/health](https://invoice-api.ashrafulislam.dev/api/health) |
 | **Sign in** | `ashraful.islam@invoicesheriff.io` / `Sheriff2026!` |
 | **Or** | **Continue as Demo User** — one click, no credentials |

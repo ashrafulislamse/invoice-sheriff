@@ -9,5 +9,5 @@
     "binding": "ASSETS"
   },
   "observability": { "enabled": true },
-  "routes": [ { "pattern": "invoice.ashrafulislam.dev", "custom_domain": true } ]
+  "routes": [ { "pattern": "invoiceagent.ashrafulislam.dev", "custom_domain": true } ]
 }
